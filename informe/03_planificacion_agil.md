@@ -1,7 +1,7 @@
 # 3. Planificación Ágil — Sistema "Viajes Aventura"
 
 > Criterios de la rúbrica cubiertos: 4.1.3 (roles, Product Backlog, Sprint Backlog) y 4.1.3.I.12 (tiempos y entregables).
-> Marco de trabajo: **Scrum**, adaptado a un equipo de 3 estudiantes y a un plazo de 2 semanas (10 días hábiles).
+> Marco de trabajo: **Scrum**, adaptado a un equipo de 3 estudiantes y a un plazo de 2 semanas: desde la orientación del proyecto (**miércoles 9 de diciembre**) hasta la entrega del informe (**martes 22 de diciembre**).
 
 ---
 
@@ -13,13 +13,11 @@
 
 ## 3.2 Roles y responsabilidades
 
-> Reemplazar "Integrante A, B y C" por los nombres reales del equipo.
-
 | Rol Scrum | Quién | Responsabilidades |
 |-----------|-------|-------------------|
-| **Líder de Proyecto / Scrum Master** | Integrante A | Coordina las actividades del equipo; organiza y modera las reuniones (planificación, seguimiento diario, revisión y retrospectiva); supervisa que las tareas se cumplan a tiempo; elimina bloqueos; **mantiene la comunicación con el docente**; administra el repositorio de GitHub y la integración de las ramas. |
-| **Product Owner** | Integrante B | Representa a la empresa "Viajes Aventura": mantiene y ordena el Product Backlog; decide qué entra en cada sprint; revisa que cada historia cumpla su criterio de aceptación antes de darla por terminada; es responsable del informe técnico. |
-| **Equipo de desarrollo** | Integrantes A, B y C | Estiman las historias, programan, prueban y documentan. Además, cada uno tiene un **foco técnico**: A, integración y control de versiones; B, documentación y pruebas de aceptación; C, base de datos y seguridad. |
+| **Líder de Proyecto / Scrum Master** | Karen Bejarano | Coordina las actividades del equipo; organiza y modera las reuniones (planificación, seguimiento diario, revisión y retrospectiva); supervisa que las tareas se cumplan a tiempo; elimina bloqueos; **mantiene la comunicación con el docente**; administra el repositorio de GitHub y la integración de las ramas. |
+| **Product Owner** | Franchesca Calzadilla | Representa a la empresa "Viajes Aventura": mantiene y ordena el Product Backlog; decide qué entra en cada sprint; revisa que cada historia cumpla su criterio de aceptación antes de darla por terminada; es responsable del informe técnico. |
+| **Equipo de desarrollo** | Karen Bejarano, Franchesca Calzadilla y Eslaen Martorell | Estiman las historias, programan, prueban y documentan. Además, cada uno tiene un **foco técnico**: Karen, integración y control de versiones; Franchesca, documentación y pruebas de aceptación; Eslaen, base de datos y seguridad. |
 | **Interesado (stakeholder)** | Docente | Actúa como cliente: aclara dudas del enunciado y recibe los entregables. |
 
 **Nota sobre la forma de trabajo del equipo:** el equipo acordó que **cada integrante desarrolla la solución completa** y luego se elige o combina la mejor versión. Por eso, en el Sprint Backlog, el "responsable" de una tarea es quien **revisa, compara e integra** esa parte en la versión final, no el único que la programa.
@@ -109,103 +107,126 @@ Una historia está **terminada** solo si cumple todo esto:
 - 3 integrantes × ~3,5 horas al día ≈ **10–11 puntos por día**.
 - Los sprints se ajustan a esa capacidad. El último sprint queda más liviano para dejar margen a las correcciones y a preparar la defensa.
 
-| Sprint | Días | Objetivo del sprint | Puntos | Estado |
-|--------|------|---------------------|--------|--------|
-| **Sprint 1** | 1 – 2 | **Análisis y diseño:** requerimientos, modelado y planificación aprobados por el equipo. | 16 | ✅ Terminado |
-| **Sprint 2** | 3 – 5 | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | Pendiente |
-| **Sprint 3** | 6 – 8 | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | Pendiente |
-| **Sprint 4** | 9 – 10 | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | Pendiente |
+| Sprint | Fechas (plan original) | Objetivo del sprint | Puntos | Estado al 20 dic |
+|--------|-------------------------|---------------------|--------|------------------|
+| **Sprint 1** | mié 9 – dom 13 dic | **Análisis y diseño:** requerimientos, modelado y planificación aprobados por el equipo. | 16 | ✅ Terminado el 20 dic |
+| **Sprint 2** | lun 14 – mié 16 dic | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | Pendiente |
+| **Sprint 3** | jue 17 – sáb 19 dic | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | Pendiente |
+| **Sprint 4** | dom 20 – mar 22 dic | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | Pendiente |
 | | | | **102** | |
 
-### Sprint Backlog — Sprint 1: Análisis y diseño (días 1–2)
+### Sprint Backlog — Sprint 1: Análisis y diseño (plan: 9–13 dic · real: 9–20 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| DOC-01 | Analizar la problemática e identificar los problemas del cliente (P1–P5) | B | 1 | ✅ |
-| DOC-01 | Redactar y priorizar los RF, RNF y reglas de negocio, con criterios de aceptación | B | 3 | ✅ |
-| DOC-01 | Armar las matrices de cobertura (enunciado → RF y problema → RF) | A | 1 | ✅ |
-| DOC-02 | Diagrama de casos de uso y especificación de los CU principales | B | 2 | ✅ |
-| DOC-02 | Diagrama de clases | A | 2 | ✅ |
-| DOC-02 | Modelo entidad-relación | C | 1 | ✅ |
-| DOC-02 | BPMN único en Bizagi (versión base, correcciones y validación) | C | 2 | ✅ |
-| DOC-02 | Matriz de trazabilidad | A | 1 | ✅ |
-| DOC-03 | Roles, Product Backlog, sprints y cronograma | A | 3 | ✅ |
+| DOC-01 | Analizar la problemática e identificar los problemas del cliente (P1–P5) | Eslaen | 1 | ✅ |
+| DOC-01 | Redactar y priorizar los RF, RNF y reglas de negocio, con criterios de aceptación | Eslaen | 3 | ✅ |
+| DOC-01 | Armar las matrices de cobertura (enunciado → RF y problema → RF) | Eslaen | 1 | ✅ |
+| DOC-02 | Diagrama de casos de uso y especificación de los CU principales | Eslaen | 2 | ✅ |
+| DOC-02 | Diagrama de clases | Eslaen | 2 | ✅ |
+| DOC-02 | Modelo entidad-relación | Eslaen | 1 | ✅ |
+| DOC-02 | BPMN único en Bizagi: versión base | Karen | 1 | ✅ |
+| DOC-02 | BPMN: correcciones (versiones 7 y 8) y validación en Bizagi | Eslaen | 1 | ✅ |
+| DOC-02 | Matriz de trazabilidad | Eslaen | 1 | ✅ |
+| DOC-03 | Roles, Product Backlog, sprints y cronograma | Eslaen | 3 | ✅ |
 
 **Entregable:** `informe/01_requerimientos.md`, `informe/02_modelado.md`, `informe/03_planificacion_agil.md` y la carpeta `informe/diagramas/`.
 
-### Sprint Backlog — Sprint 2: Base segura y destinos (días 3–5)
+### Sprint Backlog — Sprint 2: Base segura y destinos (plan: 14–16 dic · replanificado: 20 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HT-01 | Escribir el script SQL (`database/viajes_aventura.sql`) a partir del MER, con PK, FK, UNIQUE y CHECK | C | 2 | Pendiente |
-| HT-01 | Cargar datos de prueba (un administrador inicial y algunos destinos) | C | 1 | Pendiente |
-| HT-02 | Clase `Conexion` que lee las credenciales desde `.env`, y archivo `.env.example` | C | 1,5 | Pendiente |
-| HT-02 | Estructura de carpetas MVC y `.gitignore` (excluye `.env`) | A | 1,5 | Pendiente |
-| HT-03 | Clase `Validador` (texto, correo, entero, decimal y fecha) | B | 3 | Pendiente |
-| HU-01 | Clases `Usuario` y `Cliente` (modelo) | A | 1 | Pendiente |
-| HU-01 | Clase `Seguridad`: hash con `pbkdf2_hmac` y *salt*, y validación de fortaleza de la contraseña | C | 2 | Pendiente |
-| HU-01 | `UsuarioController.registrarCliente()` en una transacción (`usuarios` + `clientes`) | A | 2 | Pendiente |
-| HU-02 | Inicio de sesión con `getpass` y bloqueo tras 3 intentos | C | 3 | Pendiente |
-| HU-02 | Pruebas: contraseña incorrecta, correo inexistente y bloqueo | B | 2 | Pendiente |
-| HU-03 / HU-04 | `MenuAcceso`, `MenuCliente` y `MenuAdmin` con derivación por rol y cierre de sesión | A | 4 | Pendiente |
-| HU-06 a HU-09 | Clase `Destino` y `DestinoController` (CRUD) | B | 5 | Pendiente |
-| HU-08 | Bloquear la eliminación de un destino que está en un paquete, y pedir confirmación | B | 1 | Pendiente |
-| HU-06 a HU-09 | Opciones de destinos en `MenuAdmin` y pruebas | A | 3 | Pendiente |
+| HT-01 | Escribir el script SQL (`database/viajes_aventura.sql`) a partir del MER, con PK, FK, UNIQUE y CHECK | Eslaen | 2 | Pendiente |
+| HT-01 | Cargar datos de prueba (un administrador inicial y algunos destinos) | Eslaen | 1 | Pendiente |
+| HT-02 | Clase `Conexion` que lee las credenciales desde `.env`, y archivo `.env.example` | Eslaen | 1,5 | Pendiente |
+| HT-02 | Estructura de carpetas MVC y `.gitignore` (excluye `.env`) | Karen | 1,5 | Pendiente |
+| HT-03 | Clase `Validador` (texto, correo, entero, decimal y fecha) | Franchesca | 3 | Pendiente |
+| HU-01 | Clases `Usuario` y `Cliente` (modelo) | Karen | 1 | Pendiente |
+| HU-01 | Clase `Seguridad`: hash con `pbkdf2_hmac` y *salt*, y validación de fortaleza de la contraseña | Eslaen | 2 | Pendiente |
+| HU-01 | `UsuarioController.registrarCliente()` en una transacción (`usuarios` + `clientes`) | Karen | 2 | Pendiente |
+| HU-02 | Inicio de sesión con `getpass` y bloqueo tras 3 intentos | Eslaen | 3 | Pendiente |
+| HU-02 | Pruebas: contraseña incorrecta, correo inexistente y bloqueo | Franchesca | 2 | Pendiente |
+| HU-03 / HU-04 | `MenuAcceso`, `MenuCliente` y `MenuAdmin` con derivación por rol y cierre de sesión | Karen | 4 | Pendiente |
+| HU-06 a HU-09 | Clase `Destino` y `DestinoController` (CRUD) | Franchesca | 5 | Pendiente |
+| HU-08 | Bloquear la eliminación de un destino que está en un paquete, y pedir confirmación | Franchesca | 1 | Pendiente |
+| HU-06 a HU-09 | Opciones de destinos en `MenuAdmin` y pruebas | Karen | 3 | Pendiente |
 
 **Entregable:** el programa permite registrarse, iniciar sesión según el rol y administrar destinos sobre MySQL. Además, el script SQL queda en el repositorio.
 
-### Sprint Backlog — Sprint 3: Paquetes y reservas (días 6–8)
+### Sprint Backlog — Sprint 3: Paquetes y reservas (plan: 17–19 dic · replanificado: 21 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HU-05 | Registro de administrador, disponible solo en `MenuAdmin` | C | 2 | Pendiente |
-| HU-10 | Clase `PaqueteTuristico` con `agregarDestino()`, `calcularCosto()` y `estaDisponible()` | A | 3 | Pendiente |
-| HU-10 | `PaqueteController.crear()`: insertar en `paquetes` y `paquete_destino` en una sola transacción | C | 3 | Pendiente |
-| HU-10 | Validar fechas (inicio futura, término ≥ inicio) y cupos > 0 | B | 2 | Pendiente |
-| HU-11 | Modificar los datos y los destinos del paquete, y recalcular el costo | A | 5 | Pendiente |
-| HU-12 | Eliminar un paquete solo si no tiene reservas, con confirmación | C | 3 | Pendiente |
-| HU-13 / HU-14 | Listado de paquetes (admin) y consulta de disponibilidad (cliente) | B | 5 | Pendiente |
-| HU-15 | Clase `Reserva` con `calcularTotal()` | A | 2 | Pendiente |
-| HU-15 | `ReservaController.reservar()`: verificar cupos, insertar la reserva y descontar cupos en una transacción | C | 4 | Pendiente |
-| HU-15 | Flujo de reserva en `MenuCliente`: elegir paquete, ver total y confirmar | B | 2 | Pendiente |
-| HU-16 | Historial filtrado por el cliente que inició sesión | B | 3 | Pendiente |
+| HU-05 | Registro de administrador, disponible solo en `MenuAdmin` | Eslaen | 2 | Pendiente |
+| HU-10 | Clase `PaqueteTuristico` con `agregarDestino()`, `calcularCosto()` y `estaDisponible()` | Karen | 3 | Pendiente |
+| HU-10 | `PaqueteController.crear()`: insertar en `paquetes` y `paquete_destino` en una sola transacción | Eslaen | 3 | Pendiente |
+| HU-10 | Validar fechas (inicio futura, término ≥ inicio) y cupos > 0 | Franchesca | 2 | Pendiente |
+| HU-11 | Modificar los datos y los destinos del paquete, y recalcular el costo | Karen | 5 | Pendiente |
+| HU-12 | Eliminar un paquete solo si no tiene reservas, con confirmación | Eslaen | 3 | Pendiente |
+| HU-13 / HU-14 | Listado de paquetes (admin) y consulta de disponibilidad (cliente) | Franchesca | 5 | Pendiente |
+| HU-15 | Clase `Reserva` con `calcularTotal()` | Karen | 2 | Pendiente |
+| HU-15 | `ReservaController.reservar()`: verificar cupos, insertar la reserva y descontar cupos en una transacción | Eslaen | 4 | Pendiente |
+| HU-15 | Flujo de reserva en `MenuCliente`: elegir paquete, ver total y confirmar | Franchesca | 2 | Pendiente |
+| HU-16 | Historial filtrado por el cliente que inició sesión | Franchesca | 3 | Pendiente |
 
 **Entregable:** el ciclo comercial completo funciona: el administrador arma paquetes y el cliente los consulta, los reserva y revisa su historial.
 
-### Sprint Backlog — Sprint 4: Cancelación, pruebas y entrega (días 9–10)
+### Sprint Backlog — Sprint 4: Cancelación, pruebas y entrega (plan: 20–22 dic · replanificado: 22 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HU-17 | `Reserva.solicitarCancelacion()` y la opción en el historial del cliente | B | 3 | Pendiente |
-| HU-18 | Listar las solicitudes pendientes; aprobar (cancelar y devolver cupos en una transacción) o rechazar | C | 5 | Pendiente |
-| HU-19 | Listado de todas las reservas, con filtro por estado | A | 2 | Pendiente |
-| HU-20 | Exportar el historial a JSON sin datos sensibles | A | 2 | Pendiente |
-| HT-04 | Probar todos los criterios de aceptación y RNF, y corregir errores | B | 3 | Pendiente |
-| DOC-04 | Justificación técnica, análisis del uso de IA, capturas y README de instalación | A | 3 | Pendiente |
-| DOC-04 | Elegir o combinar las versiones de los integrantes y preparar la defensa individual | Todos | 2 | Pendiente |
+| HU-17 | `Reserva.solicitarCancelacion()` y la opción en el historial del cliente | Franchesca | 3 | Pendiente |
+| HU-18 | Listar las solicitudes pendientes; aprobar (cancelar y devolver cupos en una transacción) o rechazar | Eslaen | 5 | Pendiente |
+| HU-19 | Listado de todas las reservas, con filtro por estado | Karen | 2 | Pendiente |
+| HU-20 | Exportar el historial a JSON sin datos sensibles | Karen | 2 | Pendiente |
+| HT-04 | Probar todos los criterios de aceptación y RNF, y corregir errores | Franchesca | 3 | Pendiente |
+| DOC-04 | Justificación técnica, análisis del uso de IA, capturas y README de instalación | Karen | 3 | Pendiente |
+| DOC-04 | Elegir o combinar las versiones de los integrantes y preparar la defensa individual | Todas las integrantes | 2 | Pendiente |
 
-**Entregable:** la versión final del código y el informe técnico, listos para entregar en la semana 9.
+**Entregable:** la versión final del código y el informe técnico, listos para entregar el martes 22 de diciembre.
 
 ---
 
-## 3.7 Cronograma y entregables
+## 3.7 Cronograma y entregables (plan original)
 
-| Día | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|-----|---|---|---|---|---|---|---|---|---|---|
-| **Sprint 1:** Análisis y diseño | ■ | ■ | | | | | | | | |
-| **Sprint 2:** Base segura y destinos | | | ■ | ■ | ■ | | | | | |
-| **Sprint 3:** Paquetes y reservas | | | | | | ■ | ■ | ■ | | |
-| **Sprint 4:** Cancelación, pruebas y entrega | | | | | | | | | ■ | ■ |
-| **Hitos** | | ◆ H1 | | | ◆ H2 | | | ◆ H3 | | ◆ H4 |
+| Diciembre | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|-----------|---|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| **Sprint 1:** Análisis y diseño | ■ | ■ | ■ | ■ | ■ | | | | | | | | | |
+| **Sprint 2:** Base segura y destinos | | | | | | ■ | ■ | ■ | | | | | | |
+| **Sprint 3:** Paquetes y reservas | | | | | | | | | ■ | ■ | ■ | | | |
+| **Sprint 4:** Cancelación, pruebas y entrega | | | | | | | | | | | | ■ | ■ | ■ |
+| **Hitos** | | | | | ◆ H1 | | | ◆ H2 | | | ◆ H3 | | | ◆ H4 |
 
-| Hito | Día | Entregable | Cómo se verifica |
-|------|-----|------------|------------------|
-| **H1** Diseño aprobado | 2 | Requerimientos, modelado (UML, MER y BPMN) y planificación | El equipo revisa la trazabilidad completa en la Sprint Review. |
-| **H2** Acceso seguro | 5 | BD + registro, inicio de sesión, roles y CRUD de destinos | Demostración: registrar un cliente, iniciar sesión como administrador y como cliente, y probar el bloqueo tras 3 intentos. |
-| **H3** Ciclo de reserva | 8 | CRUD de paquetes + reservas + historial | Demostración: crear un paquete, reservarlo y ver cómo bajan los cupos. |
-| **H4** Entrega final | 10 | Código final + informe técnico | Checklist de la Definición de Terminado y de la rúbrica. Entrega en la semana 9. |
+| Hito | Fecha | Entregable | Cómo se verifica |
+|------|-------|------------|------------------|
+| **H1** Diseño aprobado | dom 13 dic | Requerimientos, modelado (UML, MER y BPMN) y planificación | El equipo revisa la trazabilidad completa en la Sprint Review. |
+| **H2** Acceso seguro | mié 16 dic | BD + registro, inicio de sesión, roles y CRUD de destinos | Demostración: registrar un cliente, iniciar sesión como administrador y como cliente, y probar el bloqueo tras 3 intentos. |
+| **H3** Ciclo de reserva | sáb 19 dic | CRUD de paquetes + reservas + historial | Demostración: crear un paquete, reservarlo y ver cómo bajan los cupos. |
+| **H4** Entrega final | mar 22 dic | Código final + informe técnico | Checklist de la Definición de Terminado y de la rúbrica. |
 
-## 3.8 Riesgos y cómo se mitigan
+## 3.8 Replanificación al 20 de diciembre
+
+**Qué pasó:** el Sprint 1 tomó más de lo planificado. Terminó el **20 de diciembre** en vez del 13, con 7 días de atraso. Las causas fueron:
+- Se hicieron dos rondas de correcciones al BPMN (versiones 7 y 8) para cumplir las convenciones y dejarlo como un único proceso.
+- Se rediseñó la cancelación de reservas en dos pasos (RN-07), lo que obligó a actualizar los requerimientos y todos los diagramas.
+
+Como la fecha de entrega no se mueve, el equipo **adapta el plan** en vez de mantenerlo, tal como propone Scrum:
+
+1. **Los sprints 2, 3 y 4 se comprimen a un día cada uno**, con el mismo contenido y el mismo orden:
+
+   | Sprint | Fecha replanificada | Hito |
+   |--------|---------------------|------|
+   | Sprint 2: Base segura y destinos | dom 20 dic | H2 al cierre del día |
+   | Sprint 3: Paquetes y reservas | lun 21 dic | H3 al cierre del día |
+   | Sprint 4: Cancelación, pruebas y entrega | mar 22 dic | H4: entrega del informe |
+
+2. **Se protege el alcance imprescindible.** Quedan 86 puntos: 71 *Must* y 15 *Should/Could* (HU-04, HU-05, HU-17, HU-18, HU-19 y HU-20). Dentro de cada día se terminan primero las historias *Must*. Si falta tiempo, se recortan en este orden: HU-20 (exportar a JSON), HU-19 y HU-05. El flujo de cancelación (HU-17 y HU-18) se mantiene, porque ya está modelado en todos los diagramas.
+3. **Se aumenta la dedicación** de ~3,5 a ~8 horas diarias por integrante durante esos tres días, y se hace una Daily corta al inicio y otra al final de cada día.
+4. **Se reutiliza el diseño:** el diagrama de clases, el MER y el BPMN ya están cerrados, así que la programación parte directamente de ellos, sin rediseño.
+
+**Lección para la retrospectiva:** el diseño se debió dar por terminado con un límite de tiempo (*timebox*) y dejar las mejoras menores para un sprint posterior, en vez de bloquear el inicio de la programación.
+
+## 3.9 Riesgos y cómo se mitigan
 
 | Riesgo | Impacto | Mitigación |
 |--------|---------|------------|
