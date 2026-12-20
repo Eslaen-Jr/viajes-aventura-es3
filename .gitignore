@@ -1,0 +1,17 @@
+# Material del curso que no es nuestro (no se publica)
+TI3V21_U4_ES.pdf
+codigo_profe/
+*.zip
+
+# Credenciales y entornos
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Archivos temporales
+~$*
+*.bkp
+.DS_Store
+Thumbs.db
