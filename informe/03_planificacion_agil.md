@@ -107,10 +107,10 @@ Una historia está **terminada** solo si cumple todo esto:
 - 3 integrantes × ~3,5 horas al día ≈ **10–11 puntos por día**.
 - Los sprints se ajustan a esa capacidad. El último sprint queda más liviano para dejar margen a las correcciones y a preparar la defensa.
 
-| Sprint | Fechas (plan original) | Objetivo del sprint | Puntos | Estado al 20 dic |
+| Sprint | Fechas (plan original) | Objetivo del sprint | Puntos | Estado |
 |--------|-------------------------|---------------------|--------|------------------|
 | **Sprint 1** | mié 9 – dom 13 dic | **Análisis y diseño:** requerimientos, modelado y planificación aprobados por el equipo. | 16 | ✅ Terminado el 20 dic |
-| **Sprint 2** | lun 14 – mié 16 dic | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | Pendiente |
+| **Sprint 2** | lun 14 – mié 16 dic | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | ✅ Terminado el 21 dic |
 | **Sprint 3** | jue 17 – sáb 19 dic | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | Pendiente |
 | **Sprint 4** | dom 20 – mar 22 dic | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | Pendiente |
 | | | | **102** | |
@@ -132,32 +132,34 @@ Una historia está **terminada** solo si cumple todo esto:
 
 **Entregable:** `informe/01_requerimientos.md`, `informe/02_modelado.md`, `informe/03_planificacion_agil.md` y la carpeta `informe/diagramas/`.
 
-### Sprint Backlog — Sprint 2: Base segura y destinos (plan: 14–16 dic · replanificado: 20 dic)
+### Sprint Backlog — Sprint 2: Base segura y destinos (plan: 14–16 dic · replanificado: 20 dic · real: 20–21 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HT-01 | Escribir el script SQL (`database/viajes_aventura.sql`) a partir del MER, con PK, FK, UNIQUE y CHECK | Eslaen | 2 | Pendiente |
-| HT-01 | Cargar datos de prueba (un administrador inicial y algunos destinos) | Eslaen | 1 | Pendiente |
-| HT-02 | Clase `Conexion` que lee las credenciales desde `.env`, y archivo `.env.example` | Eslaen | 1,5 | Pendiente |
-| HT-02 | Estructura de carpetas MVC y `.gitignore` (excluye `.env`) | Karen | 1,5 | Pendiente |
-| HT-03 | Clase `Validador` (texto, correo, entero, decimal y fecha) | Franchesca | 3 | Pendiente |
-| HU-01 | Clases `Usuario` y `Cliente` (modelo) | Karen | 1 | Pendiente |
-| HU-01 | Clase `Seguridad`: hash con `pbkdf2_hmac` y *salt*, y validación de fortaleza de la contraseña | Eslaen | 2 | Pendiente |
-| HU-01 | `UsuarioController.registrarCliente()` en una transacción (`usuarios` + `clientes`) | Karen | 2 | Pendiente |
-| HU-02 | Inicio de sesión con `getpass` y bloqueo tras 3 intentos | Eslaen | 3 | Pendiente |
-| HU-02 | Pruebas: contraseña incorrecta, correo inexistente y bloqueo | Franchesca | 2 | Pendiente |
-| HU-03 / HU-04 | `MenuAcceso`, `MenuCliente` y `MenuAdmin` con derivación por rol y cierre de sesión | Karen | 4 | Pendiente |
-| HU-06 a HU-09 | Clase `Destino` y `DestinoController` (CRUD) | Franchesca | 5 | Pendiente |
-| HU-08 | Bloquear la eliminación de un destino que está en un paquete, y pedir confirmación | Franchesca | 1 | Pendiente |
-| HU-06 a HU-09 | Opciones de destinos en `MenuAdmin` y pruebas | Karen | 3 | Pendiente |
+| HT-01 | Escribir el script SQL (`database/viajes_aventura.sql`) a partir del MER, con PK, FK, UNIQUE y CHECK | Eslaen | 2 | ✅ |
+| HT-01 | Cargar destinos de prueba y crear el primer administrador con `crear_admin.py` | Eslaen | 1 | ✅ |
+| HT-02 | Función `ConexionBDD()` que lee las credenciales desde `.env`, y archivo `.env.example` | Eslaen | 1,5 | ✅ |
+| HT-02 | Estructura de carpetas MVC y `.gitignore` (excluye `.env`) | Karen | 1,5 | ✅ |
+| HT-03 | Clase `Validador` (texto, correo, teléfono, entero, decimal y fecha) y funciones de apoyo `view/Consola.py` | Franchesca | 3 | ✅ |
+| HU-01 | Clases `Usuario` y `Cliente` (modelo) | Karen | 1 | ✅ |
+| HU-01 | Clase `Seguridad`: hash con `pbkdf2_hmac` y *salt*, y validación de fortaleza de la contraseña | Eslaen | 2 | ✅ |
+| HU-01 | `UsuarioController.registrarCliente()` en una transacción (`usuarios` + `clientes`) | Karen | 2 | ✅ |
+| HU-02 | Inicio de sesión con `getpass` y bloqueo tras 3 intentos | Eslaen | 3 | ✅ |
+| HU-02 | Pruebas: contraseña incorrecta, correo inexistente y bloqueo | Franchesca | 2 | ✅ |
+| HU-03 / HU-04 | `MenuAcceso`, `MenuCliente` y `MenuAdmin` con derivación por rol y cierre de sesión | Karen | 4 | ✅ |
+| HU-06 a HU-09 | Clase `Destino` y `DestinoController` (CRUD) | Franchesca | 5 | ✅ |
+| HU-08 | Bloquear la eliminación de un destino que está en un paquete, y pedir confirmación | Franchesca | 1 | ✅ |
+| HU-06 a HU-09 | Opciones de destinos en `MenuAdmin` y pruebas | Karen | 3 | ✅ |
 
 **Entregable:** el programa permite registrarse, iniciar sesión según el rol y administrar destinos sobre MySQL. Además, el script SQL queda en el repositorio.
+
+**Resultado de la Sprint Review:** todas las historias cumplen su criterio de aceptación. Además, se **adelantó HU-05** (registrar administrador, del Sprint 3), porque el controlador de usuarios ya lo permitía. La prueba de RN-02 (no eliminar un destino incluido en un paquete) queda para el Sprint 3, cuando existan los paquetes.
 
 ### Sprint Backlog — Sprint 3: Paquetes y reservas (plan: 17–19 dic · replanificado: 21 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HU-05 | Registro de administrador, disponible solo en `MenuAdmin` | Eslaen | 2 | Pendiente |
+| HU-05 | Registro de administrador, disponible solo en `MenuAdmin` | Eslaen | 2 | ✅ (adelantada al Sprint 2) |
 | HU-10 | Clase `PaqueteTuristico` con `agregarDestino()`, `calcularCosto()` y `estaDisponible()` | Karen | 3 | Pendiente |
 | HU-10 | `PaqueteController.crear()`: insertar en `paquetes` y `paquete_destino` en una sola transacción | Eslaen | 3 | Pendiente |
 | HU-10 | Validar fechas (inicio futura, término ≥ inicio) y cupos > 0 | Franchesca | 2 | Pendiente |

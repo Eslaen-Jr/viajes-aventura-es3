@@ -111,7 +111,8 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
 | **ConexionBDD** | `model/` | Abre la conexión a MySQL leyendo las credenciales desde el archivo `.env` (RNF-04). |
 | **UsuarioController, DestinoController, PaqueteController, ReservaController** | `controller/` | Operaciones CRUD con la BD. Reciben y devuelven objetos del modelo (no imprimen nada), igual que en el código de clases. |
-| **MenuAcceso, MenuAdmin, MenuCliente** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
+| **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
+| **Consola** | `view/` | Funciones de apoyo de la vista (+pedirTexto(), +pedirCorreo(), +pedirTelefono(), +pedirEntero(), +pedirDecimal(), +pedirFecha(), +pedirClaveNueva(), +confirmar()). Piden un dato y lo vuelven a pedir hasta que `Validador` lo acepte, así ningún menú repite ese bucle. |
 
 ---
 

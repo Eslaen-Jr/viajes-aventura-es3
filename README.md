@@ -18,6 +18,8 @@ Este repositorio es para que el equipo revise la documentación y los diagramas,
 | `informe/diagramas/bizagi/BPMN-Viajes-Aventura-completo.bpm` y `-v7.bpm` | Versión base de Jacky y versión intermedia. Se dejan como historial. |
 | `informe/diagramas/bizagi/GUIA_CAMBIOS_BPMN*.md` | Cambios aplicados al BPMN de Jacky y su justificación. |
 | `informe/diagramas/descartados/` | BPMN separados de una versión anterior. Ya no se usan. |
+| `database/viajes_aventura.sql` | Script de la base de datos: tablas, restricciones, usuario de la aplicación y destinos de prueba. |
+| `codigo/` | Sistema en Python (capas `model/`, `view/` y `controller/`). |
 
 ## Cómo ver los diagramas
 
@@ -25,10 +27,41 @@ Este repositorio es para que el equipo revise la documentación y los diagramas,
 - **`.bpm`:** se abren en **Bizagi Modeler**. El `.png` del mismo nombre permite verlo sin instalar nada.
 - **`.md`:** GitHub los muestra formateados al hacer clic en ellos.
 
+## Cómo instalar y ejecutar el sistema
+
+Requisitos: Windows 10 u 11, **XAMPP** (MySQL/MariaDB y phpMyAdmin) y **Python 3.10 o superior**.
+
+**1. Base de datos**
+1. En el XAMPP Control Panel, presionar **Start** en Apache y en MySQL.
+2. Entrar a http://localhost/phpmyadmin, abrir la pestaña **SQL** y ejecutar las 4 partes de `database/viajes_aventura.sql` en orden.
+3. **Antes de ejecutar la Parte 3**, reemplazar `CAMBIAR_ESTA_CLAVE` por una contraseña propia para el usuario `viajes_app`.
+
+**2. Entorno de Python** (en el Símbolo del sistema, CMD, dentro de la carpeta `codigo`)
+```
+py -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+```
+En PowerShell, el entorno se activa con `.\.venv\Scripts\Activate.ps1`.
+
+**3. Credenciales**
+- Copiar `codigo/.env.example` como `codigo/.env` y escribir en `DB_PASSWORD=` la contraseña elegida para `viajes_app`, sin espacios ni comillas.
+- El archivo `.env` **no se sube a GitHub** (lo excluye el `.gitignore`).
+
+**4. Primer administrador** (una sola vez)
+```
+python crear_admin.py
+```
+
+**5. Ejecutar el sistema**
+```
+python main.py
+```
+
 ## Avance
 
 - [x] Fase 1: Requerimientos
 - [x] Fase 2: Modelado (UML, MER y BPMN)
 - [x] Fase 3: Planificación ágil (Scrum, backlog y sprints)
-- [ ] Fase 4: Desarrollo en Python (MVC)
+- [ ] Fase 4: Desarrollo en Python (MVC) — Sprint 2 terminado: acceso seguro y CRUD de destinos
 - [ ] Fase 5: Seguridad y pruebas
