@@ -108,7 +108,7 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | Clase | Capa | Responsabilidad |
 |-------|------|-----------------|
 | **Seguridad** | `model/` | +generarSalt(), +hashearPassword(clave, salt), +verificarPassword(clave, hash, salt), +validarFortaleza(clave). Centraliza todo lo relacionado con contraseñas. |
-| **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. |
+| **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
 | **ConexionBDD** | `model/` | Abre la conexión a MySQL leyendo las credenciales desde el archivo `.env` (RNF-04). |
 | **UsuarioController, DestinoController, PaqueteController, ReservaController** | `controller/` | Operaciones CRUD con la BD. Reciben y devuelven objetos del modelo (no imprimen nada), igual que en el código de clases. |
 | **MenuAcceso, MenuAdmin, MenuCliente** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
