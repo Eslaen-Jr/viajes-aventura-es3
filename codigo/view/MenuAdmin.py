@@ -9,6 +9,7 @@ from model.Seguridad import Seguridad
 from controller.UsuarioController import registrarAdministrador
 from view.Consola import pedirTexto, pedirCorreo, pedirClaveNueva
 from view.MenuDestinos import menuDestinos
+from view.MenuPaquetes import menuPaquetes
 
 
 # REGISTRAR ADMINISTRADOR (RF-05)
@@ -45,7 +46,7 @@ def menuAdmin(admin):
         if opcion == "1":
             menuDestinos()       # Paso 13
         elif opcion == "2":
-            print("Disponible en el próximo sprint.")      # Sprint 3
+            menuPaquetes()      # Sprint 3
         elif opcion == "3":
             registrarNuevoAdmin()
         elif opcion == "4":

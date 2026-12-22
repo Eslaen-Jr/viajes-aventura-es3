@@ -75,7 +75,7 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 
 | ID | Nombre | Descripción | Prioridad | Depende de | Origen | Criterio de aceptación |
 |----|--------|-------------|-----------|------------|--------|------------------------|
-| **RF-17** | Realizar reserva | El sistema debe permitir que un cliente autenticado reserve un paquete disponible indicando la cantidad de pasajeros. | Alta | RF-02, RF-13 | P3, P5 | Se calcula el total (costo del paquete × pasajeros) y se descuentan los cupos. Si no hay cupos suficientes, la reserva se rechaza (RN-01). |
+| **RF-17** | Realizar reserva | El sistema debe permitir que un cliente autenticado reserve un paquete disponible indicando la cantidad de pasajeros. | Alta | RF-02, RF-13 | P3, P5 | Antes de confirmar se muestran el subtotal (costo del paquete × pasajeros), el IVA y el total (RN-08). Al confirmar se descuentan los cupos. Si no hay cupos suficientes, la reserva se rechaza (RN-01). |
 | **RF-18** | Almacenar reservas | El sistema debe guardar cada reserva en la base de datos con fecha, cliente, paquete, pasajeros, total y estado. | Alta | RF-17 | P3 | La reserva sigue disponible después de cerrar y volver a abrir el programa. |
 | **RF-19** | Consultar historial de reservas | El sistema debe permitir que el cliente consulte el historial de **sus propias** reservas. | Alta | RF-18 | P3, P4 | El cliente ve solo sus reservas, nunca las de otros clientes. |
 | **RF-20** | Solicitar cancelación de reserva | El sistema debe permitir que el cliente solicite la cancelación de una de **sus propias** reservas confirmadas. | Media | RF-19 | P3, P4 | La reserva pasa a "Cancelación solicitada" y los cupos no cambian; no se puede solicitar sobre reservas de otro cliente ni sobre reservas ya canceladas. |
@@ -118,9 +118,10 @@ Los requerimientos funcionales describen **qué** hace el sistema; los no funcio
 | **RN-02** | No se puede eliminar un destino que forma parte de un paquete; primero hay que quitarlo del paquete. |
 | **RN-03** | La fecha de término de un paquete debe ser igual o posterior a la de inicio, y la fecha de inicio debe ser futura al momento de crearlo. |
 | **RN-04** | No se puede eliminar un paquete que tiene reservas registradas (en cualquier estado), para no perder el historial. |
-| **RN-05** | Costo del paquete por persona = Σ costo base de sus destinos + cargo de servicio de la agencia (valor fijo configurable). Total de la reserva = costo por persona × número de pasajeros. |
+| **RN-05** | Costo del paquete por persona = Σ costo base de sus destinos + cargo de servicio de la agencia (valor fijo configurable). Este costo es **neto**, es decir, sin IVA (ver RN-08). |
 | **RN-06** | Cada correo electrónico corresponde a una sola cuenta. |
 | **RN-07** | Una reserva se cancela en dos pasos: el cliente la solicita y el administrador la aprueba o rechaza. Los cupos se devuelven solo al aprobarse; mientras la solicitud está pendiente siguen ocupados. Estados posibles: Confirmada, Cancelación solicitada y Cancelada. |
+| **RN-08** | Subtotal de la reserva = costo por persona × número de pasajeros. IVA = subtotal × tasa de IVA (19 %, valor configurable), redondeado al peso. **Total = subtotal + IVA.** Los tres montos se muestran desglosados antes de confirmar. Es una simplificación: no se consideran exenciones ni regímenes tributarios especiales del turismo. |
 
 ## 1.7 Fuera de alcance de esta versión
 
@@ -144,7 +145,7 @@ Cada punto que pide el cliente en la guía tiene al menos un requerimiento que l
 | Crear paquetes combinando múltiples destinos | RF-10 |
 | Definir fechas y costos asociados | RF-11 |
 | Consultar disponibilidad de paquetes | RF-13 |
-| Calcular costos en base a destinos seleccionados | RF-12, RN-05 |
+| Calcular costos en base a destinos seleccionados | RF-12, RN-05, RN-08 |
 | Permitir a los usuarios registrarse y autenticarse | RF-01, RF-02 |
 | Realizar reservas de paquetes turísticos | RF-17 |
 | Almacenar reservas en una base de datos | RF-18, RNF-09 |
@@ -161,7 +162,7 @@ Cada punto que pide el cliente en la guía tiene al menos un requerimiento que l
 |----------|--------------------------------|-------------------|
 | **P1** Falta de control de destinos | RF-06, RF-07, RF-08, RF-09, RNF-09 | CRUD centralizado de destinos, guardado de forma persistente y con integridad referencial. |
 | **P2** Gestión de paquetes difícil | RF-10 a RF-16, RN-03, RN-05 | Paquetes armados a partir de destinos registrados, con cálculo automático del costo y control de fechas y cupos. |
-| **P3** Registro y seguimiento de reservas | RF-17 a RF-21, RF-24, RN-01, RN-04, RN-07, RNF-09 | Reservas guardadas en MySQL, con historial, estados y control de cupos para no vender de más. |
+| **P3** Registro y seguimiento de reservas | RF-17 a RF-21, RF-24, RN-01, RN-04, RN-07, RN-08, RNF-09 | Reservas guardadas en MySQL, con historial, estados y control de cupos para no vender de más. |
 | **P4** Riesgo en datos sensibles | RF-01 a RF-05, RF-19, RF-20, RF-23, RF-24, RNF-01 a RNF-07 | Autenticación con hash y salt, control de acceso por rol, consultas parametrizadas, credenciales fuera del código y validación de entradas. |
 | **P5** Procesos manuales ineficientes | RF-09, RF-12, RF-13, RF-17, RF-21, RF-22, RNF-08, RNF-10 a RNF-14 | Automatización de listados, cálculo de costos, disponibilidad y reservas desde un único sistema estable y mantenible. |
 
@@ -173,4 +174,4 @@ Cada punto que pide el cliente en la guía tiene al menos un requerimiento que l
 |------|------|-------|------|-------|
 | Funcionales | 18 | 5 | 1 | **24** |
 | No funcionales | 7 | 7 | 0 | **14** |
-| Reglas de negocio | — | — | — | **7** |
+| Reglas de negocio | — | — | — | **8** |

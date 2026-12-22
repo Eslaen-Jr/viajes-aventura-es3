@@ -104,3 +104,28 @@ def pedirDecimalOMantener(mensaje, minimo, valorActual):
         if numero is not None:
             return numero
         print(f"Debe ingresar un número mayor o igual a {minimo}.")
+
+
+def pedirEnteroOMantener(mensaje, minimo, maximo, valorActual):
+    # Para modificar un número: Enter mantiene el valor actual.
+    while True:
+        texto = input(f"{mensaje} [{valorActual}]: ")
+        if texto.strip() == "":
+            return valorActual
+        numero = Validador.validarEntero(texto, minimo, maximo)
+        if numero is not None:
+            return numero
+        print(f"Debe ingresar un número entero entre {minimo} y {maximo}.")
+
+
+def pedirFechaOMantener(mensaje, valorActual):
+    # Para modificar una fecha: Enter mantiene la actual.
+    # strftime da formato a la fecha: 2027-01-10 -> "10-01-2027".
+    while True:
+        texto = input(f"{mensaje} [{valorActual.strftime('%d-%m-%Y')}]: ")
+        if texto.strip() == "":
+            return valorActual
+        fecha = Validador.validarFecha(texto)
+        if fecha is not None:
+            return fecha
+        print("Fecha inválida. Use el formato DD-MM-AAAA, por ejemplo 24-12-2026.")

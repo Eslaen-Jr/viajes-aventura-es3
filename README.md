@@ -8,7 +8,7 @@ Este repositorio es para que el equipo revise la documentación y los diagramas,
 
 | Ruta | Qué es |
 |---|---|
-| [`informe/01_requerimientos.md`](informe/01_requerimientos.md) | Fase 1: problemas del cliente, actores, 24 requerimientos funcionales, 14 no funcionales, 7 reglas de negocio y matrices de cobertura. |
+| [`informe/01_requerimientos.md`](informe/01_requerimientos.md) | Fase 1: problemas del cliente, actores, 24 requerimientos funcionales, 14 no funcionales, 8 reglas de negocio y matrices de cobertura. |
 | [`informe/02_modelado.md`](informe/02_modelado.md) | Fase 2: casos de uso, clases, modelo de datos, BPMN y matriz de trazabilidad. |
 | [`informe/03_planificacion_agil.md`](informe/03_planificacion_agil.md) | Fase 3: roles Scrum, Product Backlog (historias de usuario), 4 sprints con su Sprint Backlog, cronograma, hitos y riesgos. |
 | `informe/diagramas/01_casos_de_uso.drawio` | Diagrama de casos de uso UML. |
@@ -63,5 +63,5 @@ python main.py
 - [x] Fase 1: Requerimientos
 - [x] Fase 2: Modelado (UML, MER y BPMN)
 - [x] Fase 3: Planificación ágil (Scrum, backlog y sprints)
-- [ ] Fase 4: Desarrollo en Python (MVC) — Sprint 2 terminado: acceso seguro y CRUD de destinos
+- [ ] Fase 4: Desarrollo en Python (MVC) — Sprints 2 y 3 terminados: acceso seguro, destinos, paquetes, reservas e historial
 - [ ] Fase 5: Seguridad y pruebas

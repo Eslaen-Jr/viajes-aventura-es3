@@ -72,7 +72,7 @@
 |-------|---------|
 | Actor | Cliente |
 | Precondición | El cliente inició sesión. |
-| Flujo básico | 1. El cliente elige "Reservar paquete". 2. El sistema muestra los paquetes disponibles (CU-14). 3. El cliente selecciona un paquete e ingresa la cantidad de pasajeros. 4. El sistema verifica que haya cupos suficientes (RN-01). 5. El sistema calcula el total (RN-05) y lo muestra. 6. El cliente confirma. 7. El sistema guarda la reserva y descuenta los cupos en una sola transacción (RNF-09). 8. Muestra el comprobante. |
+| Flujo básico | 1. El cliente elige "Reservar paquete". 2. El sistema muestra los paquetes disponibles (CU-14). 3. El cliente selecciona un paquete e ingresa la cantidad de pasajeros. 4. El sistema verifica que haya cupos suficientes (RN-01). 5. El sistema calcula el subtotal, el IVA y el total (RN-05, RN-08) y los muestra desglosados. 6. El cliente confirma. 7. El sistema guarda la reserva y descuenta los cupos en una sola transacción (RNF-09). 8. Muestra el comprobante. |
 | Flujo alternativo | 2a. No hay paquetes disponibles: se informa y termina. 4a. No hay cupos suficientes: se informa y se vuelve al paso 3. 6a. El cliente no confirma: no se guarda nada. 7a. Error en la BD: se deshace la transacción (rollback) y se informa. |
 | Postcondición | La reserva queda guardada con estado "CONFIRMADA" y los cupos del paquete se reducen. |
 
@@ -91,7 +91,7 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | **Administrador** | — | +getRol() → "ADMIN" | **Herencia** de Usuario, **polimorfismo** en getRol(). |
 | **Destino** | -id, -nombre, -pais, -ciudad, -descripcion, -costoBase | +Destino(...), getters/setters | **Encapsulamiento**: el setter de costoBase rechaza valores negativos. |
 | **PaqueteTuristico** | -id, -nombre, -descripcion, -fechaInicio, -fechaFin, -cupos, -destinos: list[Destino] | +agregarDestino(d), +quitarDestino(d), +calcularCosto(): float, +hayCupos(n): bool, +estaDisponible(): bool, +descontarCupos(n), +devolverCupos(n) | **Encapsulamiento**: los cupos solo cambian a través de métodos que impiden valores negativos. |
-| **Reserva** | -id, -cliente: Cliente, -paquete: PaqueteTuristico, -fechaReserva, -cantidadPasajeros, -total, -estado | +calcularTotal(): float, +solicitarCancelacion(), +cancelar(), +rechazarCancelacion() | **Encapsulamiento**: el estado cambia solo con esos métodos, que respetan las transiciones válidas (RN-07): Confirmada → Cancelación solicitada → Cancelada o de vuelta a Confirmada. |
+| **Reserva** | -id, -cliente: Cliente, -paquete: PaqueteTuristico, -fechaReserva, -cantidadPasajeros, -total, -estado | +calcularSubtotal(): float, +calcularIva(): float, +calcularTotal(): float, +solicitarCancelacion(), +cancelar(), +rechazarCancelacion() | **Encapsulamiento**: el estado cambia solo con esos métodos, que respetan las transiciones válidas (RN-07): Confirmada → Cancelación solicitada → Cancelada o de vuelta a Confirmada. |
 
 ### Relaciones
 
@@ -111,7 +111,7 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
 | **ConexionBDD** | `model/` | Abre la conexión a MySQL leyendo las credenciales desde el archivo `.env` (RNF-04). |
 | **UsuarioController, DestinoController, PaqueteController, ReservaController** | `controller/` | Operaciones CRUD con la BD. Reciben y devuelven objetos del modelo (no imprimen nada), igual que en el código de clases. |
-| **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
+| **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos, MenuPaquetes** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
 | **Consola** | `view/` | Funciones de apoyo de la vista (+pedirTexto(), +pedirCorreo(), +pedirTelefono(), +pedirEntero(), +pedirDecimal(), +pedirFecha(), +pedirClaveNueva(), +confirmar()). Piden un dato y lo vuelven a pedir hasta que `Validador` lo acepte, así ningún menú repite ese bucle. |
 
 ---
@@ -131,7 +131,7 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 - **Herencia en la BD:** los datos comunes de Cliente y Administrador van en `usuarios` (el login busca en un solo lugar, con la columna `rol`) y lo propio del cliente va en la subtabla `clientes` (patrón *tabla por subclase*). Así `reservas` apunta a `clientes` y **la BD garantiza que solo un cliente puede tener reservas**, no solo el código. Administrador no necesita subtabla porque no tiene atributos propios. Registrar un cliente son 2 INSERT dentro de una misma transacción (RNF-09).
 - **Relación muchos a muchos:** paquete ↔ destino se resuelve con la tabla intermedia `paquete_destino`.
 - **Las reglas de negocio se refuerzan en la BD** (CHECK, UNIQUE, RESTRICT), además de en el código. Si el programa fallara, la BD igual impide datos inválidos.
-- **El costo del paquete no se guarda**, se calcula (`calcularCosto()`), así nunca queda desactualizado si cambia el costo de un destino. El **total de la reserva sí se guarda**, porque es el precio que pagó el cliente en ese momento.
+- **El costo del paquete no se guarda**, se calcula (`calcularCosto()`), así nunca queda desactualizado si cambia el costo de un destino. El **total de la reserva sí se guarda**, porque es el precio que pagó el cliente en ese momento, con IVA incluido (RN-08). El subtotal y el IVA no se guardan: se muestran al reservar.
 
 ---
 
@@ -185,7 +185,7 @@ La versión base la hizo una integrante del equipo. Sobre ella se aplicaron las 
 1. ◇ *¿Qué desea hacer?* tiene tres salidas: ver o reservar paquetes, ver el historial, o salir (⭘ *Sesión cerrada*, RF-03).
 2. *Consultar paquetes* → el sistema lista los paquetes con costo y cupos → ◇ *¿Desea reservar?*
 3. *Elegir paquete y cantidad de personas* → *Verificar destinos asociados y cupos disponibles* → ◇ *¿Tiene destinos y cupos suficientes?* (RN-01). Los cupos se revisan **antes** de mostrar el total.
-4. *Calcular costo de la reserva* (RN-05) → *Revisar costo y confirmar reserva* → ◇ *¿Confirma la reserva?*
+4. *Calcular costo de la reserva*, con el IVA incluido (RN-05, RN-08) → *Revisar costo y confirmar reserva* → ◇ *¿Confirma la reserva?*
 5. *Registrar reserva y descontar cupos*, en una sola transacción (RNF-09) → ⭘ *Reserva registrada*.
 
 **4. Historial y cancelación de reserva**
@@ -229,7 +229,7 @@ Permite seguir cada requerimiento desde el problema del cliente hasta el código
 | RF-14 Listar paquetes | P2 | CU-13 | Gestión del catálogo (listar paquetes) | PaqueteTuristico | paquetes, paquete_destino | PaqueteController, MenuAdmin |
 | RF-15 Modificar paquete | P2 | CU-11 | Gestión del catálogo (modificar paquete) | PaqueteTuristico | paquetes, paquete_destino | PaqueteController, MenuAdmin |
 | RF-16 Eliminar paquete | P2 | CU-12 | Gestión del catálogo (eliminar paquete) | PaqueteTuristico | paquetes (RESTRICT) | PaqueteController, MenuAdmin |
-| RF-17 Realizar reserva | P3, P5 | CU-15 | Consulta y reserva | Reserva.calcularTotal(), PaqueteTuristico.descontarCupos() | reservas, paquetes | ReservaController, MenuCliente |
+| RF-17 Realizar reserva | P3, P5 | CU-15 | Consulta y reserva | Reserva.calcularSubtotal(), calcularIva() y calcularTotal(), PaqueteTuristico.descontarCupos() | reservas, paquetes | ReservaController, MenuCliente |
 | RF-18 Almacenar reservas | P3 | CU-15 | Consulta y reserva (registrar reserva) | Reserva | reservas | ReservaController |
 | RF-19 Historial de reservas | P3, P4 | CU-16 | Historial y cancelación (obtener historial) | Reserva | reservas | ReservaController, MenuCliente |
 | RF-20 Solicitar cancelación | P3, P4 | CU-18 | Historial y cancelación (solicitar) | Reserva.solicitarCancelacion() | reservas | ReservaController, MenuCliente |

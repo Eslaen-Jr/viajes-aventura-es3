@@ -83,7 +83,7 @@ Una historia está **terminada** solo si cumple todo esto:
 | **HU-12** | Como administrador, quiero eliminar un paquete sin reservas, para retirar ofertas que ya no se venden. | RF-16, RN-04, RNF-12 | Must | 3 | 3 |
 | **HU-13** | Como administrador, quiero listar los paquetes con sus destinos, fechas, cupos y costo, para controlar la oferta. | RF-14 | Must | 2 | 3 |
 | **HU-14** | Como usuario, quiero consultar los paquetes disponibles, para saber cuáles tienen cupos y fechas vigentes. | RF-13 | Must | 3 | 3 |
-| **HU-15** | Como cliente, quiero reservar un paquete indicando la cantidad de pasajeros, para asegurar mi viaje. | RF-17, RF-18, RN-01, RN-05, RNF-09 | Must | 8 | 3 |
+| **HU-15** | Como cliente, quiero reservar un paquete indicando la cantidad de pasajeros, para asegurar mi viaje. | RF-17, RF-18, RN-01, RN-05, RN-08, RNF-09 | Must | 8 | 3 |
 | **HU-16** | Como cliente, quiero ver el historial de mis reservas, para hacer seguimiento de mis viajes. | RF-19, RNF-07 | Must | 3 | 3 |
 | **HU-17** | Como cliente, quiero solicitar la cancelación de una de mis reservas, para no viajar si cambian mis planes. | RF-20, RN-07 | Should | 3 | 4 |
 | **HU-18** | Como administrador, quiero aprobar o rechazar las solicitudes de cancelación, para liberar cupos solo cuando corresponde. | RF-24, RN-07, RNF-09 | Should | 5 | 4 |
@@ -111,7 +111,7 @@ Una historia está **terminada** solo si cumple todo esto:
 |--------|-------------------------|---------------------|--------|------------------|
 | **Sprint 1** | mié 9 – dom 13 dic | **Análisis y diseño:** requerimientos, modelado y planificación aprobados por el equipo. | 16 | ✅ Terminado el 20 dic |
 | **Sprint 2** | lun 14 – mié 16 dic | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | ✅ Terminado el 21 dic |
-| **Sprint 3** | jue 17 – sáb 19 dic | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | Pendiente |
+| **Sprint 3** | jue 17 – sáb 19 dic | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | ✅ Terminado el 21 dic |
 | **Sprint 4** | dom 20 – mar 22 dic | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | Pendiente |
 | | | | **102** | |
 
@@ -155,23 +155,25 @@ Una historia está **terminada** solo si cumple todo esto:
 
 **Resultado de la Sprint Review:** todas las historias cumplen su criterio de aceptación. Además, se **adelantó HU-05** (registrar administrador, del Sprint 3), porque el controlador de usuarios ya lo permitía. La prueba de RN-02 (no eliminar un destino incluido en un paquete) queda para el Sprint 3, cuando existan los paquetes.
 
-### Sprint Backlog — Sprint 3: Paquetes y reservas (plan: 17–19 dic · replanificado: 21 dic)
+### Sprint Backlog — Sprint 3: Paquetes y reservas (plan: 17–19 dic · replanificado: 21 dic · real: 21 dic)
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
 | HU-05 | Registro de administrador, disponible solo en `MenuAdmin` | Eslaen | 2 | ✅ (adelantada al Sprint 2) |
-| HU-10 | Clase `PaqueteTuristico` con `agregarDestino()`, `calcularCosto()` y `estaDisponible()` | Karen | 3 | Pendiente |
-| HU-10 | `PaqueteController.crear()`: insertar en `paquetes` y `paquete_destino` en una sola transacción | Eslaen | 3 | Pendiente |
-| HU-10 | Validar fechas (inicio futura, término ≥ inicio) y cupos > 0 | Franchesca | 2 | Pendiente |
-| HU-11 | Modificar los datos y los destinos del paquete, y recalcular el costo | Karen | 5 | Pendiente |
-| HU-12 | Eliminar un paquete solo si no tiene reservas, con confirmación | Eslaen | 3 | Pendiente |
-| HU-13 / HU-14 | Listado de paquetes (admin) y consulta de disponibilidad (cliente) | Franchesca | 5 | Pendiente |
-| HU-15 | Clase `Reserva` con `calcularTotal()` | Karen | 2 | Pendiente |
-| HU-15 | `ReservaController.reservar()`: verificar cupos, insertar la reserva y descontar cupos en una transacción | Eslaen | 4 | Pendiente |
-| HU-15 | Flujo de reserva en `MenuCliente`: elegir paquete, ver total y confirmar | Franchesca | 2 | Pendiente |
-| HU-16 | Historial filtrado por el cliente que inició sesión | Franchesca | 3 | Pendiente |
+| HU-10 | Clase `PaqueteTuristico` con `agregarDestino()`, `calcularCosto()` y `estaDisponible()` | Karen | 3 | ✅ |
+| HU-10 | `registrarPaquete()` en `PaqueteController`: insertar en `paquetes` y `paquete_destino` en una sola transacción | Eslaen | 3 | ✅ |
+| HU-10 | Validar fechas (inicio futura, término ≥ inicio) y cupos > 0 | Franchesca | 2 | ✅ |
+| HU-11 | Modificar los datos y los destinos del paquete, y recalcular el costo | Karen | 5 | ✅ |
+| HU-12 | Eliminar un paquete solo si no tiene reservas, con confirmación | Eslaen | 3 | ✅ |
+| HU-13 / HU-14 | Listado de paquetes (admin) y consulta de disponibilidad (cliente) | Franchesca | 5 | ✅ |
+| HU-15 | Clase `Reserva` con `calcularSubtotal()`, `calcularIva()` y `calcularTotal()` | Karen | 2 | ✅ |
+| HU-15 | `registrarReserva()` en `ReservaController`: verificar cupos, insertar la reserva y descontar cupos en una transacción | Eslaen | 4 | ✅ |
+| HU-15 | Flujo de reserva en `MenuCliente`: elegir paquete, ver total y confirmar | Franchesca | 2 | ✅ |
+| HU-16 | Historial filtrado por el cliente que inició sesión | Franchesca | 3 | ✅ |
 
 **Entregable:** el ciclo comercial completo funciona: el administrador arma paquetes y el cliente los consulta, los reserva y revisa su historial.
+
+**Resultado de la Sprint Review:** todas las historias cumplen su criterio de aceptación. Se comprobó también la RN-02, pendiente del Sprint 2, y la RN-04 (no eliminar un paquete con reservas). Durante el sprint el equipo detectó que faltaba definir el IVA y agregó la **RN-08**: la reserva muestra el subtotal, el IVA y el total.
 
 ### Sprint Backlog — Sprint 4: Cancelación, pruebas y entrega (plan: 20–22 dic · replanificado: 22 dic)
 
