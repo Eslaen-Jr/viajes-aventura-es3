@@ -10,6 +10,7 @@ from controller.UsuarioController import registrarAdministrador
 from view.Consola import pedirTexto, pedirCorreo, pedirClaveNueva
 from view.MenuDestinos import menuDestinos
 from view.MenuPaquetes import menuPaquetes
+from view.MenuReservas import resolverSolicitudes, listarTodas
 
 
 # REGISTRAR ADMINISTRADOR (RF-05)
@@ -46,13 +47,13 @@ def menuAdmin(admin):
         if opcion == "1":
             menuDestinos()       # Paso 13
         elif opcion == "2":
-            menuPaquetes()      # Sprint 3
+            menuPaquetes()       # Sprint 3
         elif opcion == "3":
             registrarNuevoAdmin()
         elif opcion == "4":
-            print("Disponible en el próximo sprint.")      # Sprint 4
+            resolverSolicitudes()      # Sprint 4
         elif opcion == "5":
-            print("Disponible en el próximo sprint.")      # Sprint 4
+            listarTodas()              # Sprint 4
         elif opcion == "6":
             # CERRAR SESIÓN (RF-03): se sale del bucle y se vuelve al menú de acceso.
             print("Sesión cerrada.")

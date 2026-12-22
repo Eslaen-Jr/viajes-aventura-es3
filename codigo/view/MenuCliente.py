@@ -6,10 +6,11 @@
 
 from model.Reserva import Reserva
 from controller.PaqueteController import listarPaquetesDisponibles
-from controller.ReservaController import registrarReserva, listarReservasCliente
+from controller.ReservaController import registrarReserva, listarReservasCliente, solicitarCancelacion
 from view.Consola import pedirEntero, confirmar
 from view.MenuDestinos import formatoPesos
 from view.MenuPaquetes import mostrarPaquete
+from controller.ExportadorController import exportarHistorial
 
 # Texto que ve el usuario para cada estado guardado en la BD.
 NOMBRES_ESTADO = {
@@ -71,6 +72,28 @@ def verYReservar(cliente):
     print(mensaje)
 
 
+# SOLICITAR CANCELACIÓN (RF-20)
+# Recibe las reservas ya listadas; solo permite elegir las confirmadas.
+def pedirCancelacion(reservas):
+    confirmadas = {r.getId(): r for r in reservas if r.getEstado() == Reserva.CONFIRMADA}
+    if len(confirmadas) == 0:
+        print("No tiene reservas confirmadas que pueda cancelar.")
+        return
+
+    idReserva = pedirEntero("N° de reserva: ", 1, 2147483647)
+    if idReserva not in confirmadas:
+        print("Ese número no corresponde a una de sus reservas confirmadas.")
+        return
+
+    # Confirmación, ya con la reserva elegida (RNF-12).
+    if not confirmar(f"¿Confirma la solicitud para la reserva N° {idReserva}?"):
+        print("Solicitud no enviada.")
+        return
+
+    exito, mensaje = solicitarCancelacion(confirmadas[idReserva])
+    print(mensaje)
+
+
 # HISTORIAL (RF-19)
 def verHistorial(cliente):
     print("\n------ MIS RESERVAS ------")
@@ -91,6 +114,21 @@ def verHistorial(cliente):
         print("Pasajeros:", r.getCantidadPasajeros())
         print("Total (IVA incluido):", formatoPesos(r.getTotal()))
         print("Estado:", NOMBRES_ESTADO[r.getEstado()])
+    print("--------------------------------")
+
+    # Acciones opcionales sobre el historial («extend» en los casos de uso).
+    print("1. Solicitar la cancelación de una reserva")
+    print("2. Exportar historial a JSON")
+    print("3. Volver")
+    opcion = input("Seleccione una opción: ").strip()
+
+    if opcion == "1":
+        pedirCancelacion(reservas)
+    elif opcion == "2":
+        exito, mensaje = exportarHistorial(cliente, reservas)
+        print(mensaje)
+    elif opcion != "3":
+        print("Opción no válida.")
 
 
 # MENÚ DEL CLIENTE

@@ -112,7 +112,7 @@ Una historia está **terminada** solo si cumple todo esto:
 | **Sprint 1** | mié 9 – dom 13 dic | **Análisis y diseño:** requerimientos, modelado y planificación aprobados por el equipo. | 16 | ✅ Terminado el 20 dic |
 | **Sprint 2** | lun 14 – mié 16 dic | **Base segura y destinos:** BD creada, registro e inicio de sesión seguros, menús por rol y CRUD de destinos funcionando. | 32 | ✅ Terminado el 21 dic |
 | **Sprint 3** | jue 17 – sáb 19 dic | **Paquetes y reservas:** CRUD de paquetes con cálculo de costo, consulta de disponibilidad, reservas e historial. | 34 | ✅ Terminado el 21 dic |
-| **Sprint 4** | dom 20 – mar 22 dic | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | Pendiente |
+| **Sprint 4** | dom 20 – mar 22 dic | **Cancelación, pruebas y entrega:** flujo de cancelación en dos pasos, listados y exportación, pruebas finales e informe. | 20 | En curso: código terminado |
 | | | | **102** | |
 
 ### Sprint Backlog — Sprint 1: Análisis y diseño (plan: 9–13 dic · real: 9–20 dic)
@@ -179,11 +179,11 @@ Una historia está **terminada** solo si cumple todo esto:
 
 | Historia | Tarea | Responsable | Horas | Estado |
 |----------|-------|-------------|-------|--------|
-| HU-17 | `Reserva.solicitarCancelacion()` y la opción en el historial del cliente | Franchesca | 3 | Pendiente |
-| HU-18 | Listar las solicitudes pendientes; aprobar (cancelar y devolver cupos en una transacción) o rechazar | Eslaen | 5 | Pendiente |
-| HU-19 | Listado de todas las reservas, con filtro por estado | Karen | 2 | Pendiente |
-| HU-20 | Exportar el historial a JSON sin datos sensibles | Karen | 2 | Pendiente |
-| HT-04 | Probar todos los criterios de aceptación y RNF, y corregir errores | Franchesca | 3 | Pendiente |
+| HU-17 | `Reserva.solicitarCancelacion()` y la opción en el historial del cliente | Franchesca | 3 | ✅ |
+| HU-18 | Listar las solicitudes pendientes; aprobar (cancelar y devolver cupos en una transacción) o rechazar | Eslaen | 5 | ✅ |
+| HU-19 | Listado de todas las reservas, con filtros por estado, paquete o cliente | Karen | 2 | ✅ |
+| HU-20 | Exportar el historial a JSON sin datos sensibles | Karen | 2 | ✅ |
+| HT-04 | Probar todos los criterios de aceptación y RNF, y corregir errores | Franchesca | 3 | En curso: faltan RNF-11 y RNF-14 |
 | DOC-04 | Justificación técnica, análisis del uso de IA, capturas y README de instalación | Karen | 3 | Pendiente |
 | DOC-04 | Elegir o combinar las versiones de los integrantes y preparar la defensa individual | Todas las integrantes | 2 | Pendiente |
 

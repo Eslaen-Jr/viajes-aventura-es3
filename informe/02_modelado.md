@@ -110,8 +110,9 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | **Seguridad** | `model/` | +generarSalt(), +hashearPassword(clave, salt), +verificarPassword(clave, hash, salt), +validarFortaleza(clave). Centraliza todo lo relacionado con contraseñas. |
 | **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
 | **ConexionBDD** | `model/` | Abre la conexión a MySQL leyendo las credenciales desde el archivo `.env` (RNF-04). |
+| **ExportadorController** | `controller/` | Convierte el historial de un cliente en un archivo JSON sin datos sensibles (RF-22). |
 | **UsuarioController, DestinoController, PaqueteController, ReservaController** | `controller/` | Operaciones CRUD con la BD. Reciben y devuelven objetos del modelo (no imprimen nada), igual que en el código de clases. |
-| **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos, MenuPaquetes** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
+| **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos, MenuPaquetes, MenuReservas** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
 | **Consola** | `view/` | Funciones de apoyo de la vista (+pedirTexto(), +pedirCorreo(), +pedirTelefono(), +pedirEntero(), +pedirDecimal(), +pedirFecha(), +pedirClaveNueva(), +confirmar()). Piden un dato y lo vuelven a pedir hasta que `Validador` lo acepte, así ningún menú repite ese bucle. |
 
 ---
@@ -233,9 +234,9 @@ Permite seguir cada requerimiento desde el problema del cliente hasta el código
 | RF-18 Almacenar reservas | P3 | CU-15 | Consulta y reserva (registrar reserva) | Reserva | reservas | ReservaController |
 | RF-19 Historial de reservas | P3, P4 | CU-16 | Historial y cancelación (obtener historial) | Reserva | reservas | ReservaController, MenuCliente |
 | RF-20 Solicitar cancelación | P3, P4 | CU-18 | Historial y cancelación (solicitar) | Reserva.solicitarCancelacion() | reservas | ReservaController, MenuCliente |
-| RF-21 Listar todas las reservas | P3, P5 | CU-19 | — | Reserva | reservas | ReservaController, MenuAdmin |
-| RF-24 Resolver solicitud de cancelación | P3, P4 | CU-20 | Historial y cancelación (aprobar o rechazar) | Reserva.cancelar(), Reserva.rechazarCancelacion(), PaqueteTuristico.devolverCupos() | reservas, paquetes | ReservaController, MenuAdmin |
-| RF-22 Exportar a JSON | P5 | CU-17 | — | Reserva | reservas | ReservaController, MenuCliente |
+| RF-21 Listar todas las reservas | P3, P5 | CU-19 | — | Reserva | reservas | ReservaController, MenuReservas |
+| RF-24 Resolver solicitud de cancelación | P3, P4 | CU-20 | Historial y cancelación (aprobar o rechazar) | Reserva.cancelar(), Reserva.rechazarCancelacion(), PaqueteTuristico.devolverCupos() | reservas, paquetes | ReservaController, MenuReservas |
+| RF-22 Exportar a JSON | P5 | CU-17 | — | Reserva | reservas | ExportadorController, MenuCliente |
 | RF-23 Validar datos | P4, P5 | Todos los CU con ingreso de datos | Compuertas de validación (acceso y catálogo) | Validador, Seguridad.validarFortaleza() | (CHECK en BD) | Validador |
 
 **Resultado:** los 24 RF tienen al menos un caso de uso, una clase y una tabla o módulo que los implementa. Ningún elemento de los diagramas queda sin un requerimiento que lo justifique. RF-21 (listar todas las reservas) y RF-22 (exportar a JSON) no aparecen en el BPMN porque son consultas puntuales del menú y no cambian el estado del proceso.
