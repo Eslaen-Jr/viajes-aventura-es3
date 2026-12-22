@@ -24,7 +24,9 @@ def ConexionBDD():
             host=os.getenv("DB_HOST"),          # servidor: localhost
             user=os.getenv("DB_USER"),          # usuario con permisos mínimos: viajes_app
             password=os.getenv("DB_PASSWORD"),  # contraseña (solo existe en el .env)
-            database=os.getenv("DB_NAME")       # base de datos: viajes_aventura
+            database=os.getenv("DB_NAME"),      # base de datos: viajes_aventura
+            # Modo estricto: la BD rechaza los datos inválidos en vez de ajustarlos.
+            sql_mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO"
         )
 
         # Si la conexión quedó abierta, se devuelve para que la usen los controladores.

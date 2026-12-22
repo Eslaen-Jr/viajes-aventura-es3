@@ -184,8 +184,8 @@ Una historia está **terminada** solo si cumple todo esto:
 | HU-19 | Listado de todas las reservas, con filtros por estado, paquete o cliente | Karen | 2 | ✅ |
 | HU-20 | Exportar el historial a JSON sin datos sensibles | Karen | 2 | ✅ |
 | HT-04 | Probar todos los criterios de aceptación y RNF, y corregir errores | Franchesca | 3 | En curso: faltan RNF-11 y RNF-14 |
-| DOC-04 | Justificación técnica, análisis del uso de IA, capturas y README de instalación | Karen | 3 | Pendiente |
-| DOC-04 | Elegir o combinar las versiones de los integrantes y preparar la defensa individual | Todas las integrantes | 2 | Pendiente |
+| DOC-04 | Justificación técnica, análisis del uso de IA, capturas y README de instalación | Karen | 3 | En curso: faltan las capturas |
+| DOC-04 | Elegir o combinar las versiones de los integrantes y preparar la defensa individual | Todo el equipo | 2 | Pendiente |
 
 **Entregable:** la versión final del código y el informe técnico, listos para entregar el martes 22 de diciembre.
 

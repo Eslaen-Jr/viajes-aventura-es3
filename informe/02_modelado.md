@@ -63,8 +63,8 @@
 |-------|---------|
 | Actor | Administrador |
 | Precondición | El administrador inició sesión y existe al menos un destino registrado. |
-| Flujo básico | 1. El administrador elige "Crear paquete". 2. Ingresa nombre, descripción, fecha de inicio, fecha de término y cupos. 3. El sistema valida los datos (RN-03, cupos > 0). 4. El sistema lista los destinos disponibles. 5. El administrador selecciona uno o más destinos. 6. El sistema calcula el costo (CU-10). 7. El administrador confirma. 8. El sistema guarda el paquete y sus destinos. |
-| Flujo alternativo | 3a. Datos inválidos: se informa el error y se vuelven a pedir. 5a. No se seleccionó ningún destino: el sistema no permite continuar. 7a. El administrador no confirma: no se guarda nada. |
+| Flujo básico | 1. El administrador elige "Crear paquete". 2. Ingresa nombre, descripción, fecha de inicio, fecha de término y cupos. 3. El sistema valida los datos (RN-03, cupos > 0). 4. El sistema lista los destinos disponibles. 5. El administrador selecciona uno o más destinos. 6. El sistema calcula el costo y lo muestra (CU-10). 7. El sistema guarda el paquete y sus destinos en una sola transacción. |
+| Flujo alternativo | 3a. Datos inválidos: se informa el error y se vuelven a pedir. 5a. No se seleccionó ningún destino: el sistema no permite continuar. 7a. Error en la BD: se deshace la transacción y se informa. |
 | Postcondición | El paquete queda guardado y disponible para reservas. |
 
 #### CU-15 Realizar reserva
@@ -72,7 +72,7 @@
 |-------|---------|
 | Actor | Cliente |
 | Precondición | El cliente inició sesión. |
-| Flujo básico | 1. El cliente elige "Reservar paquete". 2. El sistema muestra los paquetes disponibles (CU-14). 3. El cliente selecciona un paquete e ingresa la cantidad de pasajeros. 4. El sistema verifica que haya cupos suficientes (RN-01). 5. El sistema calcula el subtotal, el IVA y el total (RN-05, RN-08) y los muestra desglosados. 6. El cliente confirma. 7. El sistema guarda la reserva y descuenta los cupos en una sola transacción (RNF-09). 8. Muestra el comprobante. |
+| Flujo básico | 1. El cliente elige "Reservar paquete". 2. El sistema muestra los paquetes disponibles (CU-14). 3. El cliente selecciona un paquete e ingresa la cantidad de pasajeros. 4. El sistema verifica que haya cupos suficientes (RN-01). 5. El sistema calcula el subtotal, el IVA y el total (RN-05, RN-08) y los muestra desglosados. 6. El cliente confirma. 7. El sistema guarda la reserva y descuenta los cupos en una sola transacción (RNF-09). 8. Muestra el número de la reserva. |
 | Flujo alternativo | 2a. No hay paquetes disponibles: se informa y termina. 4a. No hay cupos suficientes: se informa y se vuelve al paso 3. 6a. El cliente no confirma: no se guarda nada. 7a. Error en la BD: se deshace la transacción (rollback) y se informa. |
 | Postcondición | La reserva queda guardada con estado "CONFIRMADA" y los cupos del paquete se reducen. |
 

@@ -69,7 +69,7 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 | **RF-13** | Consultar disponibilidad | El sistema debe permitir consultar los paquetes disponibles, mostrando los cupos libres y las fechas. | Alta | RF-11 | P2, P3 | Solo aparecen como disponibles los paquetes con cupos > 0 y fecha de inicio futura. |
 | **RF-14** | Listar paquetes | El sistema debe listar los paquetes con sus destinos, fechas, cupos y costo. | Alta | RF-10 | P2 | Se muestra cada paquete con el detalle de sus destinos. |
 | **RF-15** | Modificar paquete | El sistema debe permitir al administrador modificar los datos y los destinos de un paquete. | Alta | RF-10 | P2 | Los cambios quedan guardados y el costo se recalcula (RF-12). |
-| **RF-16** | Eliminar paquete | El sistema debe permitir al administrador eliminar un paquete. | Alta | RF-10 | P2 | Si el paquete tiene reservas activas, el sistema lo impide (RN-04). |
+| **RF-16** | Eliminar paquete | El sistema debe permitir al administrador eliminar un paquete. | Alta | RF-10 | P2 | Si el paquete tiene reservas registradas, el sistema lo impide (RN-04). |
 
 ### Módulo 4: Gestión de reservas
 
@@ -80,7 +80,7 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 | **RF-19** | Consultar historial de reservas | El sistema debe permitir que el cliente consulte el historial de **sus propias** reservas. | Alta | RF-18 | P3, P4 | El cliente ve solo sus reservas, nunca las de otros clientes. |
 | **RF-20** | Solicitar cancelación de reserva | El sistema debe permitir que el cliente solicite la cancelación de una de **sus propias** reservas confirmadas. | Media | RF-19 | P3, P4 | La reserva pasa a "Cancelación solicitada" y los cupos no cambian; no se puede solicitar sobre reservas de otro cliente ni sobre reservas ya canceladas. |
 | **RF-24** | Resolver solicitud de cancelación | El sistema debe permitir que el administrador liste las solicitudes de cancelación pendientes y apruebe o rechace cada una. | Media | RF-20, RF-04 | P3, P4 | Al aprobar, la reserva pasa a "Cancelada" y los cupos vuelven al paquete en una sola transacción (RN-07); al rechazar, la reserva vuelve a "Confirmada". |
-| **RF-21** | Listar todas las reservas | El sistema debe permitir que el administrador liste todas las reservas, con la opción de filtrarlas por paquete o por cliente. | Media | RF-18, RF-04 | P3, P5 | El administrador ve las reservas de todos los clientes. |
+| **RF-21** | Listar todas las reservas | El sistema debe permitir que el administrador liste todas las reservas, con la opción de filtrarlas por estado, por paquete o por cliente. | Media | RF-18, RF-04 | P3, P5 | El administrador ve las reservas de todos los clientes. |
 | **RF-22** | Exportar historial a JSON | El sistema debe permitir exportar el historial de reservas en formato JSON. | Baja | RF-19 | P5 | Se genera un JSON válido **sin datos sensibles** (sin contraseñas ni hashes). |
 
 ### Módulo 5: Gestión del sistema

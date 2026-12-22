@@ -11,7 +11,10 @@ Este repositorio es para que el equipo revise la documentación y los diagramas,
 | [`informe/01_requerimientos.md`](informe/01_requerimientos.md) | Fase 1: problemas del cliente, actores, 24 requerimientos funcionales, 14 no funcionales, 8 reglas de negocio y matrices de cobertura. |
 | [`informe/02_modelado.md`](informe/02_modelado.md) | Fase 2: casos de uso, clases, modelo de datos, BPMN y matriz de trazabilidad. |
 | [`informe/03_planificacion_agil.md`](informe/03_planificacion_agil.md) | Fase 3: roles Scrum, Product Backlog (historias de usuario), 4 sprints con su Sprint Backlog, cronograma, hitos y riesgos. |
-| [`informe/04_pruebas.md`](informe/04_pruebas.md) | Pruebas funcionales y no funcionales, con sus resultados y pendientes. |
+| [`informe/04_justificacion_tecnica.md`](informe/04_justificacion_tecnica.md) | Tecnologías, arquitectura, principios de POO, persistencia y decisiones de diseño. |
+| [`informe/05_seguridad.md`](informe/05_seguridad.md) | Protección de contraseñas, amenazas y medidas, limitaciones y mejoras. |
+| [`informe/06_pruebas.md`](informe/06_pruebas.md) | Pruebas funcionales y no funcionales, con sus resultados y pendientes. |
+| [`informe/07_uso_de_ia.md`](informe/07_uso_de_ia.md) | Qué propuso la IA, qué se aceptó, cambió o descartó, y por qué. |
 | `informe/diagramas/01_casos_de_uso.drawio` | Diagrama de casos de uso UML. |
 | `informe/diagramas/02_clases.drawio` | Diagrama de clases UML. |
 | `informe/diagramas/03_modelo_er.drawio` | Modelo entidad-relación de la base de datos. |
