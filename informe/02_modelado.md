@@ -20,7 +20,7 @@
 
 | ID | Caso de uso | Actor(es) | Relaciones | RF que cubre |
 |----|-------------|-----------|------------|--------------|
-| CU-01 | Registrarse como cliente | Visitante | — | RF-01, RF-23 |
+| CU-01 | Registrarse como cliente | Visitante | — | RF-01, RF-24 |
 | CU-02 | Iniciar sesión | Usuario | — | RF-02, RF-04 |
 | CU-03 | Cerrar sesión | Usuario | — | RF-03 |
 | CU-04 | Registrar administrador | Administrador | — | RF-05 |
@@ -36,14 +36,14 @@
 | CU-14 | Consultar disponibilidad de paquetes | Usuario | incluido por CU-15 | RF-13 |
 | CU-15 | Realizar reserva | Cliente | «include» CU-14 | RF-17, RF-18 |
 | CU-16 | Consultar historial de reservas | Cliente | extendido por CU-17 y CU-18 | RF-19 |
-| CU-17 | Exportar historial a JSON | Cliente | «extend» CU-16 | RF-22 |
+| CU-17 | Exportar historial a JSON | Cliente | «extend» CU-16 | RF-23 |
 | CU-18 | Solicitar cancelación de reserva | Cliente | «extend» CU-16 | RF-20 |
-| CU-19 | Listar todas las reservas | Administrador | — | RF-21 |
-| CU-20 | Resolver solicitud de cancelación | Administrador | — | RF-24 |
+| CU-19 | Listar todas las reservas | Administrador | — | RF-22 |
+| CU-20 | Resolver solicitud de cancelación | Administrador | — | RF-21 |
 
 **Decisiones de modelado:**
 - **Iniciar sesión no se modela como «include»** de cada caso de uso, sino como **precondición**: es la práctica recomendada en UML, porque el login ocurre una vez por sesión y no cada vez que se ejecuta una acción.
-- **RF-23 (validar datos)** es transversal: no se dibuja como caso de uso propio, sino que forma parte del flujo de todos los casos de uso donde el usuario ingresa datos.
+- **RF-24 (validar datos)** es transversal: no se dibuja como caso de uso propio, sino que forma parte del flujo de todos los casos de uso donde el usuario ingresa datos.
 - **«include»** se usa cuando un caso de uso *siempre* ejecuta a otro (crear un paquete siempre calcula su costo). **«extend»** se usa cuando el comportamiento es *opcional* (al ver el historial, el cliente *puede* exportarlo o solicitar la cancelación de una reserva).
 - **La cancelación se divide en dos casos de uso** (RN-07): el cliente *solicita* (CU-18) y el administrador *resuelve* aprobando o rechazando (CU-20). Así una operación que afecta cupos y dinero requiere la decisión de un rol con más permisos.
 
@@ -108,9 +108,9 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 | Clase | Capa | Responsabilidad |
 |-------|------|-----------------|
 | **Seguridad** | `model/` | +generarSalt(), +hashearPassword(clave, salt), +verificarPassword(clave, hash, salt), +validarFortaleza(clave). Centraliza todo lo relacionado con contraseñas. |
-| **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-23. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
+| **Validador** | `model/` | +validarTexto(), +validarCorreo(), +validarTelefono(), +validarEntero(), +validarDecimal(), +validarFecha(). Implementa RF-24. Cada método devuelve el dato limpio y convertido, o `None` si es inválido. |
 | **ConexionBDD** | `model/` | Abre la conexión a MySQL leyendo las credenciales desde el archivo `.env` (RNF-04). |
-| **ExportadorController** | `controller/` | Convierte el historial de un cliente en un archivo JSON sin datos sensibles (RF-22). |
+| **ExportadorController** | `controller/` | Convierte el historial de un cliente en un archivo JSON sin datos sensibles (RF-23). |
 | **UsuarioController, DestinoController, PaqueteController, ReservaController** | `controller/` | Operaciones CRUD con la BD. Reciben y devuelven objetos del modelo (no imprimen nada), igual que en el código de clases. |
 | **MenuAcceso, MenuAdmin, MenuCliente, MenuDestinos, MenuPaquetes, MenuReservas** | `view/` | Menús de consola: piden datos, llaman a los controladores y muestran resultados. |
 | **Consola** | `view/` | Funciones de apoyo de la vista (+pedirTexto(), +pedirCorreo(), +pedirTelefono(), +pedirEntero(), +pedirDecimal(), +pedirFecha(), +pedirClaveNueva(), +confirmar()). Piden un dato y lo vuelven a pedir hasta que `Validador` lo acepte, así ningún menú repite ese bucle. |
@@ -138,12 +138,10 @@ Siguiendo el estilo visto en clases, todos los atributos son **privados** (`__at
 
 ## 2.4 Proceso de negocio (BPMN)
 
-El proceso completo del sistema se modela en **un solo diagrama BPMN**, hecho en **Bizagi Modeler**:
+El proceso completo del sistema se modela en **un solo diagrama BPMN**, hecho en **Bizagi Modeler**.
 
-- Archivo editable: `informe/diagramas/bizagi/BPMN-Viajes-Aventura-v8.bpm`
-- Imagen para el informe: `informe/diagramas/bizagi/BPMN-Viajes-Aventura-v8.png`
 
-La versión base la hizo una integrante del equipo. Sobre ella se aplicaron las correcciones documentadas en `GUIA_CAMBIOS_BPMN.md` (v7) y `GUIA_CAMBIOS_BPMN_v8.md` (v8). Bizagi valida la versión 8 **sin errores ni advertencias**.
+El archivo editable y su imagen están en `informe/diagramas/bizagi/`. Bizagi lo valida **sin errores ni advertencias**.
 
 ### Estructura
 
@@ -167,7 +165,7 @@ La versión base la hizo una integrante del equipo. Sobre ella se aplicaron las 
 2. ◇ *¿Tiene cuenta?*
 3. Si **no** tiene cuenta, se registra:
    1. *Registrarse* (nombre, apellido, correo, teléfono y contraseña).
-   2. El sistema valida los datos con ◇ *¿Datos válidos?* (RF-23).
+   2. El sistema valida los datos con ◇ *¿Datos válidos?* (RF-24).
    3. ◇ *¿Correo ya registrado?* (RN-06).
    4. Si todo está bien, *Guardar cliente con contraseña protegida* (RNF-01). Si no, vuelve a *Registrarse*.
 4. *Iniciar sesión* → *Validar credenciales* → ◇ *¿Credenciales válidas?*
@@ -192,7 +190,7 @@ La versión base la hizo una integrante del equipo. Sobre ella se aplicaron las 
 **4. Historial y cancelación de reserva**
 1. *Consultar historial de reservas* → el sistema obtiene **solo** las reservas de ese cliente (RF-19).
 2. ◇ *¿Solicita cancelación?* Si dice sí, *Cambiar estado a cancelación solicitada* (RF-20) → ⭘ *Solicitud enviada*.
-3. Por el lado del administrador: *Listar solicitudes pendientes* → *Revisar solicitud de cancelación* → ◇ *¿Aprueba la cancelación?* (RF-24, RN-07).
+3. Por el lado del administrador: *Listar solicitudes pendientes* → *Revisar solicitud de cancelación* → ◇ *¿Aprueba la cancelación?* (RF-21, RN-07).
    - Si la **aprueba**: *Cancelar reserva y liberar cupos* → ⭘ *Reserva cancelada*.
    - Si la **rechaza**: *Rechazar solicitud* → ⭘ *Reserva sigue confirmada*.
 
@@ -234,9 +232,9 @@ Permite seguir cada requerimiento desde el problema del cliente hasta el código
 | RF-18 Almacenar reservas | P3 | CU-15 | Consulta y reserva (registrar reserva) | Reserva | reservas | ReservaController |
 | RF-19 Historial de reservas | P3, P4 | CU-16 | Historial y cancelación (obtener historial) | Reserva | reservas | ReservaController, MenuCliente |
 | RF-20 Solicitar cancelación | P3, P4 | CU-18 | Historial y cancelación (solicitar) | Reserva.solicitarCancelacion() | reservas | ReservaController, MenuCliente |
-| RF-21 Listar todas las reservas | P3, P5 | CU-19 | — | Reserva | reservas | ReservaController, MenuReservas |
-| RF-24 Resolver solicitud de cancelación | P3, P4 | CU-20 | Historial y cancelación (aprobar o rechazar) | Reserva.cancelar(), Reserva.rechazarCancelacion(), PaqueteTuristico.devolverCupos() | reservas, paquetes | ReservaController, MenuReservas |
-| RF-22 Exportar a JSON | P5 | CU-17 | — | Reserva | reservas | ExportadorController, MenuCliente |
-| RF-23 Validar datos | P4, P5 | Todos los CU con ingreso de datos | Compuertas de validación (acceso y catálogo) | Validador, Seguridad.validarFortaleza() | (CHECK en BD) | Validador |
+| RF-21 Resolver solicitud de cancelación | P3, P4 | CU-20 | Historial y cancelación (aprobar o rechazar) | Reserva.cancelar(), Reserva.rechazarCancelacion(), PaqueteTuristico.devolverCupos() | reservas, paquetes | ReservaController, MenuReservas |
+| RF-22 Listar todas las reservas | P3, P5 | CU-19 | — | Reserva | reservas | ReservaController, MenuReservas |
+| RF-23 Exportar a JSON | P5 | CU-17 | — | Reserva | reservas | ExportadorController, MenuCliente |
+| RF-24 Validar datos | P4, P5 | Todos los CU con ingreso de datos | Compuertas de validación (acceso y catálogo) | Validador, Seguridad.validarFortaleza() | (CHECK en BD) | Validador |
 
-**Resultado:** los 24 RF tienen al menos un caso de uso, una clase y una tabla o módulo que los implementa. Ningún elemento de los diagramas queda sin un requerimiento que lo justifique. RF-21 (listar todas las reservas) y RF-22 (exportar a JSON) no aparecen en el BPMN porque son consultas puntuales del menú y no cambian el estado del proceso.
+**Resultado:** los 24 RF tienen al menos un caso de uso, una clase y una tabla o módulo que los implementa. Ningún elemento de los diagramas queda sin un requerimiento que lo justifique. RF-22 (listar todas las reservas) y RF-23 (exportar a JSON) no aparecen en el BPMN porque son consultas puntuales del menú y no cambian el estado del proceso.

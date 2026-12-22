@@ -129,7 +129,7 @@ def listarReservasCliente(cliente):
 
 
 
-# LISTAR RESERVAS PARA EL ADMINISTRADOR (RF-24)
+# LISTAR RESERVAS PARA EL ADMINISTRADOR (RF-21 y RF-22)
 # Sin estado, trae todas. Con estado, solo las que están en ese estado,
 # por ejemplo: listarReservas(Reserva.CANCELACION_SOLICITADA).
 def listarReservas(estado=None):
@@ -260,7 +260,7 @@ def solicitarCancelacion(reserva):
                                "Solicitud enviada. Un administrador la revisará.")
 
 
-# APROBAR CANCELACIÓN (RF-24) - la usa el administrador
+# APROBAR CANCELACIÓN (RF-21) - la usa el administrador
 def aprobarCancelacion(reserva):
     estadoAnterior = reserva.getEstado()
     try:
@@ -271,7 +271,7 @@ def aprobarCancelacion(reserva):
                                "Reserva cancelada. Los cupos volvieron al paquete.")
 
 
-# RECHAZAR CANCELACIÓN (RF-24) - la usa el administrador
+# RECHAZAR CANCELACIÓN (RF-21) - la usa el administrador
 def rechazarCancelacion(reserva):
     estadoAnterior = reserva.getEstado()
     try:

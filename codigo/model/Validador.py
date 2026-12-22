@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Validador.py
 # Clase de apoyo que valida los datos que escribe el usuario antes de
-# usarlos (RF-23). Cada método recibe el texto tal como se ingresó y:
+# usarlos (RF-24). Cada método recibe el texto tal como se ingresó y:
 #   - si es válido, lo devuelve limpio y convertido al tipo correcto;
 #   - si no es válido, devuelve None.
 # Ningún método lanza errores, así el programa nunca se cae por un

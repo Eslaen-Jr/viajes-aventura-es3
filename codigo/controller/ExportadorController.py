@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------
 # ExportadorController.py
-# Exporta el historial de reservas de un cliente a un archivo JSON (RF-22).
+# Exporta el historial de reservas de un cliente a un archivo JSON (RF-23).
 # JSON es un formato de texto con pares "clave": valor, que se puede abrir
 # con cualquier editor y leer desde otros programas.
 # ---------------------------------------------------------------------
@@ -17,7 +17,7 @@ CARPETA_EXPORTACIONES = os.path.join(CARPETA_CODIGO, "exportaciones")
 
 # Convierte un objeto Reserva en un diccionario, que es lo que JSON entiende.
 # Se eligen los campos uno por uno: así es imposible que se cuele un dato
-# sensible como el hash o el salt (RF-22, RNF-07).
+# sensible como el hash o el salt (RF-23, RNF-07).
 def reservaADiccionario(reserva):
     paquete = reserva.getPaquete()
     return {
@@ -34,7 +34,7 @@ def reservaADiccionario(reserva):
     }
 
 
-# EXPORTAR HISTORIAL (RF-22)
+# EXPORTAR HISTORIAL (RF-23)
 def exportarHistorial(cliente, reservas):
     datos = {
         "cliente": f"{cliente.getNombre()} {cliente.getApellido()}",

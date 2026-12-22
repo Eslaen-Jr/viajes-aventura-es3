@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MenuReservas.py
 # Opciones del administrador sobre las reservas: resolver las
-# solicitudes de cancelación (RF-24).
+# solicitudes de cancelación (RF-21).
 # ---------------------------------------------------------------------
 
 from model.Reserva import Reserva
@@ -32,7 +32,7 @@ def mostrarReserva(r):
     print("Estado:", NOMBRES_ESTADO[r.getEstado()])
 
 
-# RESOLVER SOLICITUDES DE CANCELACIÓN (RF-24)
+# RESOLVER SOLICITUDES DE CANCELACIÓN (RF-21)
 def resolverSolicitudes():
     print("\n------ SOLICITUDES DE CANCELACIÓN ------")
     solicitudes = listarReservas(Reserva.CANCELACION_SOLICITADA)
@@ -75,7 +75,7 @@ def resolverSolicitudes():
 
 
 
-# LISTAR TODAS LAS RESERVAS (RF-21)
+# LISTAR TODAS LAS RESERVAS (RF-22)
 # Se traen todas y el filtro elegido deja solo las que corresponden.
 def listarTodas():
     print("\n------ LISTADO DE RESERVAS ------")

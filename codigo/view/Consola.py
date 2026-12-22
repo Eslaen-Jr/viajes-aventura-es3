@@ -2,7 +2,7 @@
 # Consola.py
 # Funciones de apoyo para la vista: piden un dato por teclado y lo
 # vuelven a pedir hasta que sea válido. Usan la clase Validador, así
-# todas las pantallas validan igual (RF-23) y el programa nunca se cae
+# todas las pantallas validan igual (RF-24) y el programa nunca se cae
 # por un dato mal escrito (RNF-08).
 # ---------------------------------------------------------------------
 

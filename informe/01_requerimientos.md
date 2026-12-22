@@ -44,7 +44,7 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 
 | ID | Nombre | Descripción | Prioridad | Depende de | Origen | Criterio de aceptación |
 |----|--------|-------------|-----------|------------|--------|------------------------|
-| **RF-01** | Registrar cliente | El sistema debe permitir que una persona se registre como cliente ingresando nombre, apellido, correo, teléfono y contraseña. | Alta | RF-23 | P3, P4 | El cliente queda guardado en la BD; un correo ya registrado es rechazado; la contraseña nunca se guarda en texto plano. |
+| **RF-01** | Registrar cliente | El sistema debe permitir que una persona se registre como cliente ingresando nombre, apellido, correo, teléfono y contraseña. | Alta | RF-24 | P3, P4 | El cliente queda guardado en la BD; un correo ya registrado es rechazado; la contraseña nunca se guarda en texto plano. |
 | **RF-02** | Iniciar sesión | El sistema debe autenticar a los usuarios (clientes y administradores) mediante correo y contraseña. | Alta | RF-01 | P4 | Con credenciales correctas se ingresa al menú según el rol; con credenciales incorrectas se muestra un mensaje genérico ("Correo o contraseña incorrectos"). |
 | **RF-03** | Cerrar sesión | El sistema debe permitir al usuario cerrar su sesión y volver al menú de acceso. | Media | RF-02 | P4 | Al cerrar sesión no se puede volver a operar sin autenticarse de nuevo. |
 | **RF-04** | Controlar el acceso por rol | El sistema debe mostrar a cada usuario solo las opciones de su rol (Cliente o Administrador). | Alta | RF-02 | P4 | Un cliente no puede acceder a la gestión de destinos ni de paquetes. |
@@ -54,7 +54,7 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 
 | ID | Nombre | Descripción | Prioridad | Depende de | Origen | Criterio de aceptación |
 |----|--------|-------------|-----------|------------|--------|------------------------|
-| **RF-06** | Registrar destino | El sistema debe permitir al administrador registrar un destino con nombre, país, ciudad, descripción y costo base. | Alta | RF-04, RF-23 | P1, P5 | El destino queda guardado y aparece en el listado; no se aceptan campos vacíos ni costos negativos. |
+| **RF-06** | Registrar destino | El sistema debe permitir al administrador registrar un destino con nombre, país, ciudad, descripción y costo base. | Alta | RF-04, RF-24 | P1, P5 | El destino queda guardado y aparece en el listado; no se aceptan campos vacíos ni costos negativos. |
 | **RF-07** | Modificar destino | El sistema debe permitir al administrador modificar los datos de un destino existente. | Alta | RF-06 | P1 | Los cambios quedan guardados; si el ID no existe se informa "No se encontró el destino". |
 | **RF-08** | Eliminar destino | El sistema debe permitir al administrador eliminar un destino existente. | Alta | RF-06 | P1 | El destino ya no aparece como disponible. Si forma parte de un paquete, el sistema lo impide (RN-02). |
 | **RF-09** | Listar destinos | El sistema debe listar los destinos disponibles con todos sus datos. | Alta | RF-06 | P1, P5 | Se muestran todos los destinos activos; si no hay ninguno se informa "No hay destinos registrados". |
@@ -79,15 +79,15 @@ Cada requerimiento tiene un identificador único y se redacta en voz activa con 
 | **RF-18** | Almacenar reservas | El sistema debe guardar cada reserva en la base de datos con fecha, cliente, paquete, pasajeros, total y estado. | Alta | RF-17 | P3 | La reserva sigue disponible después de cerrar y volver a abrir el programa. |
 | **RF-19** | Consultar historial de reservas | El sistema debe permitir que el cliente consulte el historial de **sus propias** reservas. | Alta | RF-18 | P3, P4 | El cliente ve solo sus reservas, nunca las de otros clientes. |
 | **RF-20** | Solicitar cancelación de reserva | El sistema debe permitir que el cliente solicite la cancelación de una de **sus propias** reservas confirmadas. | Media | RF-19 | P3, P4 | La reserva pasa a "Cancelación solicitada" y los cupos no cambian; no se puede solicitar sobre reservas de otro cliente ni sobre reservas ya canceladas. |
-| **RF-24** | Resolver solicitud de cancelación | El sistema debe permitir que el administrador liste las solicitudes de cancelación pendientes y apruebe o rechace cada una. | Media | RF-20, RF-04 | P3, P4 | Al aprobar, la reserva pasa a "Cancelada" y los cupos vuelven al paquete en una sola transacción (RN-07); al rechazar, la reserva vuelve a "Confirmada". |
-| **RF-21** | Listar todas las reservas | El sistema debe permitir que el administrador liste todas las reservas, con la opción de filtrarlas por estado, por paquete o por cliente. | Media | RF-18, RF-04 | P3, P5 | El administrador ve las reservas de todos los clientes. |
-| **RF-22** | Exportar historial a JSON | El sistema debe permitir exportar el historial de reservas en formato JSON. | Baja | RF-19 | P5 | Se genera un JSON válido **sin datos sensibles** (sin contraseñas ni hashes). |
+| **RF-21** | Resolver solicitud de cancelación | El sistema debe permitir que el administrador liste las solicitudes de cancelación pendientes y apruebe o rechace cada una. | Media | RF-20, RF-04 | P3, P4 | Al aprobar, la reserva pasa a "Cancelada" y los cupos vuelven al paquete en una sola transacción (RN-07); al rechazar, la reserva vuelve a "Confirmada". |
+| **RF-22** | Listar todas las reservas | El sistema debe permitir que el administrador liste todas las reservas, con la opción de filtrarlas por estado, por paquete o por cliente. | Media | RF-18, RF-04 | P3, P5 | El administrador ve las reservas de todos los clientes. |
+| **RF-23** | Exportar historial a JSON | El sistema debe permitir exportar el historial de reservas en formato JSON. | Baja | RF-19 | P5 | Se genera un JSON válido **sin datos sensibles** (sin contraseñas ni hashes). |
 
 ### Módulo 5: Gestión del sistema
 
 | ID | Nombre | Descripción | Prioridad | Depende de | Origen | Criterio de aceptación |
 |----|--------|-------------|-----------|------------|--------|------------------------|
-| **RF-23** | Validar datos ingresados | El sistema debe validar todo dato ingresado por el usuario (campos vacíos, formato de correo, números, rangos y fechas) antes de procesarlo. | Alta | — | P4, P5 | Si se ingresa un dato inválido, el sistema muestra un mensaje y lo vuelve a pedir, **sin cerrarse**. |
+| **RF-24** | Validar datos ingresados | El sistema debe validar todo dato ingresado por el usuario (campos vacíos, formato de correo, números, rangos y fechas) antes de procesarlo. | Alta | — | P4, P5 | Si se ingresa un dato inválido, el sistema muestra un mensaje y lo vuelve a pedir, **sin cerrarse**. |
 
 ## 1.5 Requerimientos no funcionales (RNF)
 
@@ -151,7 +151,7 @@ Cada punto que pide el cliente en la guía tiene al menos un requerimiento que l
 | Almacenar reservas en una base de datos | RF-18, RNF-09 |
 | Consultar historial de reservas | RF-19 |
 | Implementar autenticación de usuarios | RF-02, RF-04, RNF-01, RNF-02, RNF-05 |
-| Validar datos ingresados por el usuario | RF-23, RNF-06, RNF-08 |
+| Validar datos ingresados por el usuario | RF-24, RNF-06, RNF-08 |
 | Proteger credenciales y datos sensibles | RNF-01 a RNF-07 |
 
 **Resultado:** los 15 puntos del enunciado están cubiertos (100 %).
@@ -162,9 +162,9 @@ Cada punto que pide el cliente en la guía tiene al menos un requerimiento que l
 |----------|--------------------------------|-------------------|
 | **P1** Falta de control de destinos | RF-06, RF-07, RF-08, RF-09, RNF-09 | CRUD centralizado de destinos, guardado de forma persistente y con integridad referencial. |
 | **P2** Gestión de paquetes difícil | RF-10 a RF-16, RN-03, RN-05 | Paquetes armados a partir de destinos registrados, con cálculo automático del costo y control de fechas y cupos. |
-| **P3** Registro y seguimiento de reservas | RF-17 a RF-21, RF-24, RN-01, RN-04, RN-07, RN-08, RNF-09 | Reservas guardadas en MySQL, con historial, estados y control de cupos para no vender de más. |
-| **P4** Riesgo en datos sensibles | RF-01 a RF-05, RF-19, RF-20, RF-23, RF-24, RNF-01 a RNF-07 | Autenticación con hash y salt, control de acceso por rol, consultas parametrizadas, credenciales fuera del código y validación de entradas. |
-| **P5** Procesos manuales ineficientes | RF-09, RF-12, RF-13, RF-17, RF-21, RF-22, RNF-08, RNF-10 a RNF-14 | Automatización de listados, cálculo de costos, disponibilidad y reservas desde un único sistema estable y mantenible. |
+| **P3** Registro y seguimiento de reservas | RF-17 a RF-22, RN-01, RN-04, RN-07, RN-08, RNF-09 | Reservas guardadas en MySQL, con historial, estados y control de cupos para no vender de más. |
+| **P4** Riesgo en datos sensibles | RF-01 a RF-05, RF-19 a RF-21, RF-24, RNF-01 a RNF-07 | Autenticación con hash y salt, control de acceso por rol, consultas parametrizadas, credenciales fuera del código y validación de entradas. |
+| **P5** Procesos manuales ineficientes | RF-09, RF-12, RF-13, RF-17, RF-22, RF-23, RNF-08, RNF-10 a RNF-14 | Automatización de listados, cálculo de costos, disponibilidad y reservas desde un único sistema estable y mantenible. |
 
 **Conclusión:** ningún problema queda sin cubrir, y cada requerimiento tiene al menos un problema de origen. Es decir, no hay requerimientos "sueltos" que no respondan a una necesidad del cliente.
 

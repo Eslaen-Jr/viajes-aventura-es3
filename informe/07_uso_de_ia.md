@@ -30,7 +30,7 @@ Las contraseñas y el archivo `.env` nunca se escribieron en la conversación.
 | Error | Cómo se detectó | Corrección |
 |---|---|---|
 | La regla de costos omitía el IVA | Revisión del equipo | Regla RN-08, clase `Reserva` y diagrama actualizados |
-| La planificación decía "filtro por estado" y el RF-21 pedía filtrar por paquete o cliente | Comparación del código con los requerimientos | El listado incluye los tres filtros |
+| La planificación decía "filtro por estado" y el RF-22 pedía filtrar por paquete o cliente | Comparación del código con los requerimientos | El listado incluye los tres filtros |
 | La conexión no consideraba que la BD ajustaba en silencio los valores fuera de rango | Prueba del RNF-09, que no falló cuando debía | Modo estricto en `ConexionBDD()` (sección 6.3) |
 
 ## 7.4 Conclusión

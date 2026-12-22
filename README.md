@@ -2,7 +2,7 @@
 
 Propuesta para el proyecto en equipo **Viajes Aventura** (Evaluación ES3, Unidad 4, INACAP): un sistema de consola en Python con MySQL que gestiona destinos, paquetes turísticos, usuarios con inicio de sesión seguro y reservas.
 
-Este repositorio es para que el equipo revise la documentación y los diagramas, y decida qué combinar.
+Este repositorio reúne el código, la documentación y los diagramas del equipo.
 
 ## Contenido
 

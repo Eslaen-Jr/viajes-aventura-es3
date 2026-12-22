@@ -16,8 +16,8 @@
 | Reservar más pasajeros que cupos: se rechaza | RF-17, RN-01 | ✅ |
 | Reservar 2 pasajeros: subtotal $1.600.000, IVA $304.000, total $1.904.000; los cupos bajan de 50 a 48 | RF-17, RF-18, RN-08 | ✅ |
 | Eliminar un paquete con reservas: se rechaza | RF-16, RN-04 | ✅ |
-| Solicitar la cancelación, rechazarla, volver a solicitarla y aprobarla; los cupos vuelven solo al aprobar | RF-20, RF-24, RN-07 | ✅ |
-| Listar las reservas, con filtros; exportar el historial a JSON | RF-21, RF-22 | ✅ |
+| Solicitar la cancelación, rechazarla, volver a solicitarla y aprobarla; los cupos vuelven solo al aprobar | RF-20, RF-21, RN-07 | ✅ |
+| Listar las reservas, con filtros; exportar el historial a JSON | RF-22, RF-23 | ✅ |
 
 ## 6.2 Pruebas no funcionales
 

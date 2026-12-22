@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Modelo ER" id="d1">
-    <mxGraphModel dx="1432" dy="533" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+    <mxGraphModel dx="2534" dy="1103" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -61,7 +61,7 @@
         <mxCell id="c19" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="cantidad_pasajeros INT" vertex="1">
           <mxGeometry height="26" width="476" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="c20" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="total DECIMAL(10,2)" vertex="1">
+        <mxCell id="c20" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="total DECIMAL(12,2)" vertex="1">
           <mxGeometry height="26" width="476" y="158" as="geometry" />
         </mxCell>
         <mxCell id="c21" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="estado ENUM(&#39;CONFIRMADA&#39;,&#39;CANCELACION_SOLICITADA&#39;,&#39;CANCELADA&#39;)" vertex="1">
@@ -76,7 +76,7 @@
         <mxCell id="c24" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="nombre VARCHAR(100)" vertex="1">
           <mxGeometry height="26" width="280" y="54" as="geometry" />
         </mxCell>
-        <mxCell id="c25" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="descripcion TEXT" vertex="1">
+        <mxCell id="c25" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="descripcion VARCHAR(255)" vertex="1">
           <mxGeometry height="26" width="280" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c26" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="fecha_inicio DATE" vertex="1">
@@ -103,7 +103,7 @@
         <mxCell id="c33" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="&lt;b&gt;PK&lt;/b&gt; id_destino INT" vertex="1">
           <mxGeometry height="26" width="280" y="28" as="geometry" />
         </mxCell>
-        <mxCell id="c34" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="nombre VARCHAR(100)" vertex="1">
+        <mxCell id="c34" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="nombre VARCHAR(80)" vertex="1">
           <mxGeometry height="26" width="280" y="54" as="geometry" />
         </mxCell>
         <mxCell id="c35" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="pais VARCHAR(60)" vertex="1">
@@ -112,7 +112,7 @@
         <mxCell id="c36" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="ciudad VARCHAR(60)" vertex="1">
           <mxGeometry height="26" width="280" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c37" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="descripcion TEXT" vertex="1">
+        <mxCell id="c37" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="descripcion VARCHAR(255)" vertex="1">
           <mxGeometry height="26" width="280" y="132" as="geometry" />
         </mxCell>
         <mxCell id="c38" parent="c32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=13;" value="costo_base DECIMAL(10,2)" vertex="1">
@@ -122,8 +122,8 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e40" edge="1" parent="1" source="c14" style="html=1;endSize=10;startSize=10;fontSize=12;fontStyle=2;labelBackgroundColor=default;startArrow=ERzeroToMany;endArrow=ERmandOne;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="c13" value="realiza">
-          <mxGeometry relative="1" x="-1" y="84" as="geometry">
-            <mxPoint x="-79" y="57" as="offset" />
+          <mxGeometry relative="1" x="0.0992" y="1" as="geometry">
+            <mxPoint as="offset" />
             <mxPoint x="124" y="380.59" as="sourcePoint" />
             <mxPoint x="189.23000000000002" y="221" as="targetPoint" />
           </mxGeometry>
